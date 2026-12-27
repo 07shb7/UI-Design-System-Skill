@@ -43,10 +43,10 @@ UI-Design-System-Skill/
 
 Designed for any AI model in any workspace using progressive disclosure (agents load only the reference files needed for the active mode):
 
-1. **Mode 1 — Configure:** Lock one spacing scale, density/typography mode, grid, and optional motion/3D/video stack in `DESIGN_PROFILE.md` + `design-tokens.css`.
-2. **Mode 2 — Design & Build:** Implement responsive screens and components with semantic layout primitives, asymmetric choreography tokens, full interaction states, and Apple HIG accessibility.
-3. **Mode 3 — Audit:** Run a 5-gate audit covering Spacing Integrity, Grid & Reflow (`320px`), Typography Discipline, Apple HIG Accessibility, and Motion & Visual Craft.
-4. **Mode 4 — Motion, 3D & Launch-Film Production:** Probe available local tooling (with a clean text-only handoff branch when render tools are unavailable), execute one production playbook (**1–5**: *Interface Launch Film*, *Studio 3D Product Showcase*, *Exploded "How It Works"*, *Reference Rhythm Extraction*, or *3D Realism Rescue*), and attach **Playbook 6 (Independent Visual Critic)** as the QA stage with deliverable-scoped gates.
+1. **Mode 1 (Configure):** Lock one spacing scale, density/typography mode, grid, and optional motion/3D/video stack in `DESIGN_PROFILE.md` + `design-tokens.css`.
+2. **Mode 2 (Design & Build):** Implement responsive screens and components with semantic layout primitives, asymmetric choreography tokens, full interaction states, and Apple HIG accessibility.
+3. **Mode 3 (Audit):** Run a 5-gate audit covering Spacing Integrity, Grid & Reflow (`320px`), Typography Discipline, Apple HIG Accessibility, and Motion & Visual Craft.
+4. **Mode 4 (Motion, 3D & Launch-Film Production):** Probe available local tooling (with a clean text-only handoff branch when render tools are unavailable), execute one production playbook (**1–5**: *Interface Launch Film*, *Studio 3D Product Showcase*, *Exploded "How It Works"*, *Reference Rhythm Extraction*, or *3D Realism Rescue*), and attach **Playbook 6 (Independent Visual Critic)** as the QA stage with deliverable-scoped gates.
 
 ---
 

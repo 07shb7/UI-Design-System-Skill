@@ -45,7 +45,7 @@ These usability and accessibility rules apply to **every** project regardless of
 ### 1. Usability Principles (Apple HIG)
 - **Clarity:** Content is legible at every viewing distance; icons are unmistakable or paired with visible labels; hierarchy is immediately scannable top-to-bottom, leading-to-trailing.
 - **Deference:** Chrome and containers stay quiet so user content and primary actions lead; use translucent layered materials (`backdrop-filter`) rather than heavy opaque bars when appropriate.
-- **Depth & Tactile Craft:** Use distinct visual layers, elevation, subtle 3D perspective, responsive spring motion, and tactile micro-interactions (hover lift, specular sheen, active press compression, sliding active indicators) to make interfaces feel alive, direct, and physically grounded—never flat or wireframe-raw.
+- **Depth & Tactile Craft:** Use distinct visual layers, elevation, subtle 3D perspective, responsive spring motion, and tactile micro-interactions (hover lift, specular sheen, active press compression, sliding active indicators) to make interfaces feel alive, direct, and physically grounded, never flat or wireframe-raw.
 - **User Control & Forgiveness:** Provide immediate, fluid feedback for every interaction (hover, press, loading, success, error), clear affordances, reversible actions (Undo), and explicit confirmation before destructive actions.
 - **Structural Hierarchy:** Use alignment to show peer relationships and indentation/containment to show parent-child hierarchy. Use CSS logical properties (`margin-inline`, `padding-block`) to support RTL localization cleanly.
 
@@ -58,7 +58,7 @@ Good spacing and accessibility are the **floor**, not the ceiling. Unless the us
 - **Tactile Interactive Controls:** Replace raw native widgets with crafted semantic controls (animated sliding-pill segmented controls, buttons with hover elevation + crisp active press `scale(0.97)` + clear focus/state transitions).
 - **Deterministic Single-Clock Motion:** For choreographed timelines, 3D camera moves, and launch videos, drive all motion as pure functions of time (`seek(time)`) from one master clock so every frame is reproducible, scrubbable, and testable.
 - **Stills-First Gate (Tier 3 & Tier 4):** Before animating 3D showcases, exploded views, or launch films, lock the storyboard by seconds and get `3–5` key stills approved (lighting and composition first, motion second).
-- **Spatial Depth & Real Visual Craft:** Apply multi-layered elevation, frosted glass (`backdrop-filter: blur(16px) saturate(180%)`), subtle 3D perspective tilt + specular light on featured cards/heroes, and art-directed imagery/SVGs/PBR scans—never flat placeholder boxes.
+- **Spatial Depth & Real Visual Craft:** Apply multi-layered elevation, frosted glass (`backdrop-filter: blur(16px) saturate(180%)`), subtle 3D perspective tilt + specular light on featured cards/heroes, and art-directed imagery/SVGs/PBR scans, never flat placeholder boxes.
 - **Environment-Aware Tiered Stack:** Pick the lightest tier supported by the current workspace (details & fallbacks in [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md)):
   - *Tier 1 (Default, zero deps):* CSS 3D (`perspective`, `preserve-3d`), CSS Scroll-Driven Animations, WAAPI.
   - *Tier 2 (Choreography & Physics):* `Motion`, `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, `transitions.dev`.
@@ -112,7 +112,7 @@ Built on an **8px (`0.5rem`) base unit** with a **4px (`0.25rem`) sub-grid** for
 ### Anti-Mixing Enforcement
 - **Forbidden values** in the unified scale: `6px`, `10px`, `14px`, `18px`, `20px`, `22px`, `28px`, `36px`, or arbitrary magic numbers.
 - **Changing density does NOT change the scale:** Switch between **Productive**, **Standard**, and **Expressive** density by remapping semantic spacing aliases (`--gap-stack`, `--pad-card`, `--gap-section`) to smaller or larger steps on this **exact same scale**.
-- **Host-Framework Alias Rule:** Prefer mapping any host framework's spacing aliases (e.g., Tailwind, CSS-in-JS) directly onto the locked `8px/4px` scale above. Only when an existing codebase strictly mandates an immutable third-party token runtime (e.g., `@atlaskit/tokens` or Fluent UI React v9) may you lock 100% to that host runtime—recorded explicitly in `DESIGN_PROFILE.md`—with zero mixing of unified-scale tokens.
+- **Host-Framework Alias Rule:** Prefer mapping any host framework's spacing aliases (e.g., Tailwind, CSS-in-JS) directly onto the locked `8px/4px` scale above. Only when an existing codebase strictly mandates an immutable third-party token runtime (e.g., `@atlaskit/tokens` or Fluent UI React v9) may you lock 100% to that host runtime (recorded explicitly in `DESIGN_PROFILE.md`) with zero mixing of unified-scale tokens.
 
 ---
 
@@ -129,7 +129,7 @@ Adopt Material 3's window-size-class mindset (design for available viewport widt
 | **`xl` (Extra-Large)** | `1600px` | `12` | `32px+` (`--space-8`) | `24px–32px` | Max 3 panes or capped container (`1280px–1440px`) |
 
 - **Optional Enterprise Grids:** Only override to `16` columns (Carbon) or `24` columns (Ant Design) when building high-density analytical dashboards, and record it once in the project design profile.
-- **Gutter Modes (Carbon pattern):** Use **Standard** (`24px` desktop / `16px` mobile) by default, **Narrow** (`16px`) for dense dashboards, or **Condensed** (`8px` / `--space-2`, or `0px` flush cells separated by `1px` divider borders—never `1px` as a spacing token) for data tile matrices.
+- **Gutter Modes (Carbon pattern):** Use **Standard** (`24px` desktop / `16px` mobile) by default, **Narrow** (`16px`) for dense dashboards, or **Condensed** (`8px` / `--space-2`, or `0px` flush cells separated by `1px` divider borders; never `1px` as a spacing token) for data tile matrices.
 - **Canonical Layouts (M3 + Ant):** Prefer proven structural templates: **List-Detail**, **Supporting Pane**, **Feed / Card Grid**, or **Workspace Shell** (top bar + collapsible left sidebar + main canvas).
 
 ---
@@ -161,7 +161,7 @@ Always use semantic type roles with composite properties (size + line-height + w
      - **Platform target:** Web responsive, Mobile touch-first, Native iOS/macOS, or Desktop workspace
      - **Density & Typography mode:** `Productive` (`14px`), `Standard` (`16px`), or `Expressive` (`16–18px` + fluid display)
      - **Grid & Shell:** `4/8/12` (default), `16-col` (Carbon), or `24-col` (Ant) + canonical layout
-     - **Scale lock:** Unified `8px/4px` scale (default; map framework aliases onto it—only lock to an immutable third-party token runtime when required, never mix)
+     - **Scale lock:** Unified `8px/4px` scale (default; map framework aliases onto it; only lock to an immutable third-party token runtime when required, never mix)
      - **Brand & Creative Stack:** Typefaces, color palette / dark + high-contrast modes, radius style, 3D/motion tier (`Tier 1–4`), optional video-as-code engine (`HyperFrames` / `Remotion` / `Motion Canvas`), and any companion skills/MCPs
   3. Populate [assets/templates/project-design-profile.md](./assets/templates/project-design-profile.md) into `docs/DESIGN_PROFILE.md` (or merge into `docs/DESIGN_SYSTEM.md`).
   4. Generate the token stylesheet from [assets/templates/design-tokens.css](./assets/templates/design-tokens.css) (or adapt to Tailwind/CSS-in-JS preserving the exact locked scale).
@@ -171,7 +171,7 @@ Always use semantic type roles with composite properties (size + line-height + w
 ### Mode 2: Design & Build UI
 - **Inputs:** Target screen/component spec + project's `DESIGN_PROFILE.md` (if absent, apply **Standard Mode** + **Unified 8px/4px Scale** and state that default explicitly).
 - **Steps:**
-  1. Build layouts with semantic primitives (`Stack`, `Inline`, `Grid`, `Container`, `Pane`) mapped exclusively to spacing tokens—zero arbitrary spacing pixels.
+  1. Build layouts with semantic primitives (`Stack`, `Inline`, `Grid`, `Container`, `Pane`) mapped exclusively to spacing tokens, with zero arbitrary spacing pixels.
   2. Apply Section `1b` motion/depth polish using the locked motion tokens (`--ease-decelerate` on enter, `--ease-accelerate` on exit, `--ease-spring` on tactile controls, `--stagger-*` on sibling reveals). Load [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) if Tier 2–4 motion, 3D, shaders, or audio is involved.
   3. Implement all interactive and content states: **default, hover, focus-visible, active, disabled, loading, empty, and error**.
 - **Gate:** Verify responsive reflow (`320px`), contrast (`4.5:1` / `3:1`), hit targets (`≥ 44×44px`), keyboard flow, and `prefers-reduced-motion: reduce`.
@@ -179,7 +179,7 @@ Always use semantic type roles with composite properties (size + line-height + w
 
 ### Mode 3: Audit an Existing UI or Motion Implementation
 - **Inputs:** Target stylesheets, components, rendered pages, or motion frames.
-- **Steps:** Run all 5 verification gates and report concrete file/line fixes (prioritize highest-impact defects first). Mark every check explicitly as **`pass`**, **`fail`**, **`not applicable`**, or **`blocked`** (for example, static code or screenshots alone cannot prove live keyboard focus traps, 200% zoom reflow, or screen-reader announcements—mark those `blocked` with the exact runtime test required rather than guessing `pass`):
+- **Steps:** Run all 5 verification gates and report concrete file/line fixes (prioritize highest-impact defects first). Mark every check explicitly as **`pass`**, **`fail`**, **`not applicable`**, or **`blocked`** (for example, static code or screenshots alone cannot prove live keyboard focus traps, 200% zoom reflow, or screen-reader announcements; mark those `blocked` with the exact runtime test required rather than guessing `pass`):
   1. **Spacing Integrity:** Verify compliance with the spacing scale lock documented in `DESIGN_PROFILE.md` (default: unified `8px/4px` scale; flag off-scale values `6px`, `10px`, `14px`, `18px`, `20px`, `22px`, `28px`, `36px`, arbitrary offsets, undocumented host-runtime exceptions, or mixed token systems).
   2. **Grid & Reflow:** Verify clean breakpoints down to `320px` width (zero horizontal overflow), consistent outer margins, and coherent multi-pane adaptation.
   3. **Typography Discipline:** Verify single base body size per mode, `4px`-grid line heights, `≥ 12px` floor, `rem`/relative units, `45–75ch` prose measure, sentence case, and `tabular-nums` in data views.
@@ -201,9 +201,9 @@ Always use semantic type roles with composite properties (size + line-height + w
   2. **Environment Probe:** Detect available local runtimes/tools (Node, Python, FFmpeg, Blender, headless browser, GPU, and image inspection). Select the lightest supported tier; if running text-only or read-only without render tools, follow the **No-Tools Handoff Branch** in `motion-production-workflows.md`. Wait for user approval before installing missing tools.
   3. **Pick & Run One Production Playbook (Playbooks 1–5):** Select the matching workflow (*1: Interface Launch Film*, *2: Studio 3D Product Showcase*, *3: Exploded "How It Works"*, *4: Reference Rhythm & Curve Extraction*, or *5: 3D Realism Rescue*).
   4. **Enforce Deliverable-Scoped Stop Gates & Attach Playbook 6 (QA):**
-     - *Gate A (Stills First — Playbooks 1–4):* Storyboard by seconds (`story.md`) → get approval on `3–5` key stills before animating. *(For Playbook 5 still triage, use before/after stills directly.)*
-     - *Gate B (Render Budget & Manifest — Multi-Frame Video/Sequence Deliverables Only):* Time 1 full-quality frame, report total render time, and write a manifest-keyed resumable render before multi-frame exports.
-     - *Gate C (Quantitative + Independent Visual Critic QA — All Deliverables):* Verify single-clock `seek(time)` continuity and run numerical jump/flicker checks for animated deliverables; run **Playbook 6 (Independent Visual Critic)** on full-res outputs; confirm HIG accessibility & `prefers-reduced-motion` fallbacks (mark checks `blocked` if image inspection or runtime verification is unavailable).
+     - *Gate A (Stills First, Playbooks 1–4):* Storyboard by seconds (`story.md`) → get approval on `3–5` key stills before animating. *(For Playbook 5 still triage, use before/after stills directly.)*
+     - *Gate B (Render Budget & Manifest, Multi-Frame Video/Sequence Deliverables Only):* Time 1 full-quality frame, report total render time, and write a manifest-keyed resumable render before multi-frame exports.
+     - *Gate C (Quantitative + Independent Visual Critic QA, All Deliverables):* Verify single-clock `seek(time)` continuity and run numerical jump/flicker checks for animated deliverables; run **Playbook 6 (Independent Visual Critic)** on full-res outputs; confirm HIG accessibility & `prefers-reduced-motion` fallbacks (mark checks `blocked` if image inspection or runtime verification is unavailable).
 - **Outputs (Scoped to Deliverable):**
   - *Animated Launch Film / Video Sequence:* Reproducible single-clock scene code, `story.md`, `sources.md`, verification sheet/metrics, encoded video (`H.264`, `yuv420p`), and static poster fallback.
   - *Interactive Web 3D / Exploded Showcase:* Optimized `.glb`/scene component, accessible keyboard controls, `sources.md`, and static poster + reduced-motion fallback.

@@ -97,12 +97,12 @@ Prevent "flat plastic 3D" in Three.js, R3F, Spline, and Blender scenes by enforc
    - Anchor every object to its ground plane with **contact shadows** (`N8python/n8ao`, `<ContactShadows />` in drei, or physical Cycles bounce).
 2. **Geometry & Physical Materials:**
    - **Micro-bevel every hard edge:** Nothing in the physical world has a razor-sharp `0px` edge; bevels catch light and sell realism immediately.
-   - **Material directionality & micro-wear:** Brushed metal needs anisotropic direction; plastics need subtle micro-roughness grain; glass needs physical thickness/IOR. Place micro-wear or smudges only at real contact points (handles, seams, edges)—never uniform procedural dirt.
+   - **Material directionality & micro-wear:** Brushed metal needs anisotropic direction; plastics need subtle micro-roughness grain; glass needs physical thickness/IOR. Place micro-wear or smudges only at real contact points (handles, seams, edges), never uniform procedural dirt.
    - **Real data over invented shapes:** Prefer real PBR scans/HDRIs (Poly Haven, ambientCG) and break visible texture tiling by mixing 2–3 rotated texture scales. Log every third-party asset and its license in `sources.md`.
 3. **Product & Exploded-View Motion Rules:**
-   - **One motion idea per shot:** Move the light *or* open the hardware *or* perform one calm camera orbit—never all three simultaneously.
+   - **One motion idea per shot:** Move the light *or* open the hardware *or* perform one calm camera orbit, never all three simultaneously.
    - **Move from frame 0:** Start already in gentle motion, decelerate into the hero angle, hold for `~0.5s`, and seamlessly loop last frame back to first where appropriate.
-   - **Exploded "How It Works" geometry:** Separate parts strictly along their real mount axes (outer shells first, fasteners/screws rotating as they exit). Keep exploded gaps tight—a compact stack feels precision-engineered; a wide floating cloud looks broken.
+   - **Exploded "How It Works" geometry:** Separate parts strictly along their real mount axes (outer shells first, fasteners/screws rotating as they exit). Keep exploded gaps tight: a compact stack feels precision-engineered, while a wide floating cloud looks broken.
 
 ---
 
@@ -132,7 +132,7 @@ Combine **Blender** (Cycles/OIDN/AgX) with **HyperFrames**, **Remotion**, or **M
 - **3D Raycasted Beacons + Keyboard Camera Presets:** Pair direct WebGL drag-to-orbit and raycasted 3D hotspots with a keyboard-focusable row of `<button>` chapter/camera pills (`01`, `02`, `03`) and an **Explode / Assemble** toggle so mouse, touch, and keyboard users have equal control.
 - **Scroll-Progress Spine & Reading Meter:** Anchor a `4px` (`--space-1`) GPU-composited progress bar (`transform: scaleX(...)`) at the viewport or reader drawer top for quiet spatial orientation.
 - **User-Initiated Web Audio & Launch-Film Sound Craft:**
-  - Initialize Web Audio (`AudioContext`, `Tone.js`, `jsfxr`) **strictly on an explicit user click/tap**—never auto-play audio on page load.
+  - Initialize Web Audio (`AudioContext`, `Tone.js`, `jsfxr`) **strictly on an explicit user click/tap**; never auto-play audio on page load.
   - Always expose **Play/Pause**, **Mute/Unmute**, **Scrubber**, and **Captions/Transcript** controls.
   - For launch films or studio demos: build 3-layer impacts (transient contact + tonal body + short room tail), maintain a subtle continuous room/ambient bed underneath, drop ambient volume ~`1s` before the hero reveal, cap peaks under `-1 dB`, roll off inaudible sub-bass for phone speakers, and verify loudness shifts align with key visual events.
 

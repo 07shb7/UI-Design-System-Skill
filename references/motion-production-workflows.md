@@ -1,6 +1,6 @@
 # Agent Motion & 3D Production Workflows
 
-> **Read this when:** Executing **Mode 4 (Motion, 3D & Launch-Film Production)**—building an interface launch film, studio 3D product showcase, exploded hardware walkthrough, reference-rhythm remake, or 3D realism rescue.
+> **Read this when:** Executing **Mode 4 (Motion, 3D & Launch-Film Production)**: building an interface launch film, studio 3D product showcase, exploded hardware walkthrough, reference-rhythm remake, or 3D realism rescue.
 >
 > **Environment-Portable Design:** Every workflow below is structured as a deterministic state machine (`Inputs → Environment Probe → Steps → Stop Gates → Verification`) that any AI model can execute in any environment without relying on specific OS shells, proprietary agent harnesses, or pre-installed tools.
 
@@ -46,7 +46,7 @@ Build only the scripts needed for the active deliverable:
 - **`render` (Manifest-Keyed Atomic Resumable):** Write `frames/render-manifest.json` storing a run signature (content hashes of scene code + referenced assets, resolution, FPS, color management, and render/sample settings) plus a per-frame `{ sha256, width, height, runSignature }` entry. Always render each frame to a temporary file (`<frame>.tmp`) and **atomically rename** into place only after write completion. On resume, skip an existing frame **only** when its manifest `runSignature` and `sha256` match **and** a full image decode succeeds at the expected `width × height` dimensions (never rely on file size or header bytes alone); invalidate and re-render any missing, mismatched, or corrupt frame. For slow 3D renders, render **every 2nd frame first** (producing a full 30 fps preview early) before filling in-between frames for 60 fps.
 - **`sheet` (Contact Sheet):** Composite `12–15` evenly spaced frames into one grid image for rapid visual pacing review.
 - **`jumps` (Reproducible Numerical Continuity Check):** Compute per-frame transform deltas (or pixel-space optical-flow magnitude) across consecutive frames, **excluding cut timestamps and the `±1` adjacent frames declared in `story.md`**. Compare each non-cut frame's delta against `max(3 × rolling_median, min_step_floor)` using a **`5`-frame centered rolling window** and an explicit zero-median floor (`min_step_floor = 0.5%` of viewport diagonal in screen space, or `5%` of the clip's peak planned per-frame speed) so smooth movement starting after a stationary hold does not false-fail. **Fail** the pre-encode gate on any threshold breach or unexpected zero-delta stall (`delta == 0` during a declared active-motion window); fix the curve or document the intentional impulse in `story.md` before encoding.
-- **`flicker` (Reproducible Temporal Stability Check — Tier 4 3D):** On optical-flow-aligned consecutive non-cut frame pairs, compute the mean absolute difference of high-pass luminance (`|L - GaussianBlur(L, σ=2)|`, normalized to `[0, 1]`). **Fail** if mean high-pass residual exceeds the reference clip's residual (when a reference exists) or exceeds `0.02` (`2%`) inside low-motion regions (`flow < 0.5 px/frame`). When neither a reference clip nor a static/low-motion background exists, measure the residual across warped non-occluded pixels (`forward-backward flow consistency < 1 px`), flag values `> 0.025`, and pair with a Playbook 6 full-res visual check. Fix denoiser passes (albedo + normal) or sample count first, or apply temporal stabilization only as a last resort—never mask flicker with fake film grain.
+- **`flicker` (Reproducible Temporal Stability Check, Tier 4 3D):** On optical-flow-aligned consecutive non-cut frame pairs, compute the mean absolute difference of high-pass luminance (`|L - GaussianBlur(L, σ=2)|`, normalized to `[0, 1]`). **Fail** if mean high-pass residual exceeds the reference clip's residual (when a reference exists) or exceeds `0.02` (`2%`) inside low-motion regions (`flow < 0.5 px/frame`). When neither a reference clip nor a static/low-motion background exists, measure the residual across warped non-occluded pixels (`forward-backward flow consistency < 1 px`), flag values `> 0.025`, and pair with a Playbook 6 full-res visual check. Fix denoiser passes (albedo + normal) or sample count first, or apply temporal stabilization only as a last resort; never mask flicker with fake film grain.
 - **`encode` (Deterministic Delivery):** Verify contiguous frame numbering (`0..N-1`) with verified manifest signatures and full decode before muxing frames (+ optional audio) to web-ready MP4 (`H.264`, `yuv420p`, `+faststart`, `-1 dB` audio peak ceiling) plus a high-res static `poster.webp` for LCP and `prefers-reduced-motion: reduce`.
 
 ---
@@ -62,7 +62,7 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
 - **Inputs:** Live app URL, component source, or real screenshots + the **one hero moment** to communicate + target duration (`10–20s`) & aspect ratio (`16:9` desktop or `4:5` / `9:16` social/mobile).
 - **Steps:**
   1. Choose the video-as-code engine and state why in 1 line: **HyperFrames** (HTML/CSS/GSAP), **Remotion** (existing React components), or **Motion Canvas** (conceptual/diagrammatic UI).
-  2. Write `story.md` as a second-by-second table (`Second | What Viewer Sees | What They Understand`). Use **real copy and real UI states** from the app—never lorem ipsum or invented features.
+  2. Write `story.md` as a second-by-second table (`Second | What Viewer Sees | What They Understand`). Use **real copy and real UI states** from the app, never lorem ipsum or invented features.
   3. Generate **5 key stills** (opening frame already in motion, setup, hero interaction, payoff, closing frame).
   4. **STOP GATE A:** Wait for user approval on stills before animating.
   5. Build all animation on **one deterministic clock (`seek(time)`)** following the authoritative interaction table in [tokens-and-presets.md](./tokens-and-presets.md): one focal movement at a time, decelerate enter / accelerate exit, `100ms` micro press, `150–250ms` small elements (`180ms`), `250–320ms` compound/exit shifts (`280ms`), `400–600ms` full-screen entrances (`480–500ms`), `30–60ms` sibling stagger (`30–50ms`, zeroed under reduced motion), curved pointer path with hover pause before tap, camera moves closer to the action instead of cutting away.
@@ -76,14 +76,14 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
 
 ### Playbook 2: Studio 3D Product Showcase
 - **Trigger:** User wants a photorealistic 3D product render, interactive Three.js product hero, or looping studio turntable/reveal.
-- **Inputs:** Product photos/dimensions from 2–3 angles (if a side is unseen, ask—never invent geometry), target mood (clean seamless backdrop or dark studio surface), interactive WebGL vs. pre-rendered video target.
+- **Inputs:** Product photos/dimensions from 2–3 angles (if a side is unseen, ask; never invent geometry), target mood (clean seamless backdrop or dark studio surface), interactive WebGL vs. pre-rendered video target.
 - **Steps:**
   1. Write down measured proportions, seams, ports, and material zones before modeling or configuring `.glb` assets.
   2. Enforce physical craft: micro-bevel every hard edge, assign physically accurate PBR materials (directional brushed grain, plastic micro-roughness, glass thickness), and add subtle contact wear only where hands touch.
   3. Set up studio lighting **before** adding fine details: 1 large soft side key light, 1 narrow rim/edge light, 1 reflection card for specular metals, AgX tone mapping, and grounded contact shadows.
   4. Generate **3 stills** (opening, hero silhouette, detail angle).
   5. **STOP GATE A:** Compare rendered still side-by-side against reference photos and get user approval before animating.
-  6. Animate **one clear motion idea** only (light sweep *or* lid/hinge reveal *or* one slow camera arc—never all three). Start already moving, decelerate into the hero frame, hold `~0.5s`, and seamlessly loop back to frame 0.
+  6. Animate **one clear motion idea** only (light sweep *or* lid/hinge reveal *or* one slow camera arc, never all three). Start already moving, decelerate into the hero frame, hold `~0.5s`, and seamlessly loop back to frame 0.
   7. **STOP GATE B (if pre-rendering):** Time 1 final-quality frame, report total render time, and confirm before full sequence render.
 - **Verification:**
   - Side-by-side full-res check against reference photos: fix outline/proportions first, lighting second, materials third.
@@ -144,7 +144,7 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
   3. Fix **Defect #1**, render 1 comparison frame (before vs. after), then **Defect #2**, then **Defect #3**.
   4. **STOP GATE:** Stop after the top 3 highest-leverage fixes and present side-by-side proof to the user before further tuning.
 - **Verification:**
-  - Run **Playbook 6 (Independent Visual Critic)** comparing the real reference and improved frame to confirm what still reveals 3D—that single top answer defines the next iteration if needed.
+  - Run **Playbook 6 (Independent Visual Critic)** comparing the real reference and improved frame to confirm what still reveals 3D; that single top answer defines the next iteration if needed.
 
 ---
 
@@ -152,14 +152,14 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
 - **Trigger:** Mandatory QA stage after key stills, before long renders, and before final handoff in Mode 4 (Playbooks 1–5), and in Mode 3 whenever auditing rendered screens, 3D scenes, or motion frames.
 - **Execution Mode (Environment-Portable):**
   - *If your environment supports subagents or fresh threads with vision:* Pass **only** the rendered full-resolution stills/frames (and reference photo if applicable) to a **fresh reviewer with zero implementation history**.
-  - *If running single-agent with vision:* Perform an explicit cold-read audit directly on the exported image files—never judge from memory or source code alone.
+  - *If running single-agent with vision:* Perform an explicit cold-read audit directly on the exported image files; never judge from memory or source code alone.
   - *If image inspection is unavailable (text-only environment):* Do not mark visual checks as `pass`; output this checklist for human/external review and record each visual item as **`blocked (image inspection unavailable)`**.
-- **Audit Checklist (Inspect at Full Size — Record `pass` / `fail` / `not applicable` / `blocked` per item):**
+- **Audit Checklist (Inspect at Full Size; Record `pass` / `fail` / `not applicable` / `blocked` per item):**
   1. **Hero Clarity:** Does the focal subject read in `< 1s`? Are text/UI labels legible at mobile width?
   2. **Four Corners & Background:** Inspect all four corners, borders, floor contacts, and far background for clipping, floating shadows, tiling seams, or alignment breaks.
   3. **Realism / Craft Order:** Flag defects in order: `Lighting → Contact/Bevels → Surface Uniformity → Motion Jumps/Flicker`.
-  4. **Blind Story Check:** State in 2 sentences what is happening purely from the frames. Any mismatch between intended `story.md` and perceived story is a visual bug to fix in the scene—not with extra text.
-  5. **Accessibility & Fallback Check:** Confirm visual contrast (`4.5:1` / `3:1`), `≥ 44×44px` interactive overlays, no baked-in unclickable controls, and static poster parity for `prefers-reduced-motion`. *(Note: Screenshots cannot prove live keyboard focus order, focus traps, or screen-reader announcements—mark runtime-only a11y checks `blocked` unless tested in a live DOM/browser.)*
+  4. **Blind Story Check:** State in 2 sentences what is happening purely from the frames. Any mismatch between intended `story.md` and perceived story is a visual bug to fix in the scene, not with extra text.
+  5. **Accessibility & Fallback Check:** Confirm visual contrast (`4.5:1` / `3:1`), `≥ 44×44px` interactive overlays, no baked-in unclickable controls, and static poster parity for `prefers-reduced-motion`. *(Note: Screenshots cannot prove live keyboard focus order, focus traps, or screen-reader announcements; mark runtime-only a11y checks `blocked` unless tested in a live DOM/browser.)*
 
 ---
 

@@ -10,7 +10,7 @@
 | **Target Platform(s)** | `<Web Responsive / Mobile-First / Desktop Workspace / Native iOS-macOS>` | Pick primary + secondary |
 | **Density Preset** | `<Productive / Standard / Expressive>` | Maps semantic spacing aliases on the single scale |
 | **Typography Mode** | `<Productive (14px) / Standard (16px) / Expressive (16–18px) / Apple Dynamic Type>` | Pick ONE |
-| **Spacing Scale Lock** | `Unified 8px/4px Scale` | `Unified 8px/4px` (map framework aliases onto it; only lock to an immutable host runtime if required—never mix) |
+| **Spacing Scale Lock** | `Unified 8px/4px Scale` | `Unified 8px/4px` (map framework aliases onto it; only lock to an immutable host runtime if required; never mix) |
 | **Grid Columns** | `4 / 8 / 12` | `4/8/12` (default), `4/8/16` (Carbon), or `24` (Ant) |
 | **Grid Gutter Mode** | `<Standard (24px) / Narrow (16px) / Wide (32px) / Condensed (8px or 0px + 1px divider)>` | Pick ONE default (`1px` is divider border only, never spacing) |
 | **Canonical Layout** | `<Workspace Shell / List-Detail / Supporting Pane / Feed>` | Primary structural pattern |
@@ -74,5 +74,5 @@
 - [ ] Single-focus choreography enforced; zero linear UI transitions (scrub-only exception)
 - [ ] Stills-first approval completed before animating Tier 3/4 showcases or launch films *(mark `not applicable` for still-only triage)*
 - [ ] Choreographed timelines/videos run on a deterministic single clock (`seek(time)`)
-- [ ] Independent visual critic pass (Playbook 6) completed at full size (hero, all four corners, contact shadows, mobile readability) — or explicitly marked `blocked` if visual inspection is unavailable
+- [ ] Independent visual critic pass (Playbook 6) completed at full size (hero, all four corners, contact shadows, mobile readability), or explicitly marked `blocked` if visual inspection is unavailable
 - [ ] All third-party assets, HDRIs, sounds, and companion skills logged with licenses in `sources.md`
