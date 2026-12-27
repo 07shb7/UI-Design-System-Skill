@@ -2,6 +2,15 @@
 
 All notable changes to the `ui-design-system` skill will be documented in this file.
 
+## [v1.1] - 2026-12-27
+
+### Added
+- **Agent-Portable Quick Router & Mode 4 (`SKILL.md`):** Added a top-level Task → Mode → Reference File router for progressive disclosure across any AI model/environment, standardized all modes with `Inputs → Steps → Gates → Outputs`, added **Mode 4 (Motion, 3D & Launch-Film Production)** with deliverable-scoped gates/outputs, and added **Gate 5 (Motion & Visual Craft)** plus explicit `pass` / `fail` / `not applicable` / `blocked` audit statuses to Mode 3.
+- **Motion Choreography Tokens & Reduced-Motion Reset (`references/tokens-and-presets.md`, `assets/templates/design-tokens.css`):** Added `--ease-accelerate` (asymmetric exits), `--duration-screen` (`500ms`), `--stagger-tight` (`30ms`), `--stagger-base` (`50ms`), an authoritative Interaction → Token → Reduced-Motion lookup table, zeroed CSS delays/staggers under `prefers-reduced-motion: reduce`, and aligned documented responsive/glass aliases (`--pad-page`, `--grid-gutter`, `--glass-blur`) with `design-tokens.css`.
+- **Agent Motion & 3D Production Playbook (`references/motion-production-workflows.md`):** Added an environment capability probe (with a text-only/read-only handoff branch), canonical production folder, manifest-keyed resumable rendering and concrete `jumps`/`flicker` verification contracts, 5 production playbooks (*Interface Launch Film*, *Studio 3D Product Showcase*, *Exploded "How It Works"*, *Reference Rhythm & Curve Extraction*, *3D Realism Rescue*), **Playbook 6 (Independent Visual Critic Protocol)** as the shared Mode 3/Mode 4 QA stage, and a security-gated companion skills/MCP adoption directory.
+- **Expanded Tier 1–4 Decision Tables & 3D/Audio Craft (`references/creative-3d-motion-media.md`):** Added Goal → Pick → Fallback tables covering `Lenis`, `Anime.js`, `dotLottie`, `transitions.dev`, `glTF-Transform`, `pmndrs/postprocessing`, `n8ao`, `camera-controls`, `paper-design/shaders`, `lygia`, `spark`, `rapier`, `three-gpu-pathtracer`, `Remotion`, `Motion Canvas`, `mcp-for-blender`, `Tone.js`, `jsfxr`, and `wavesurfer.js`; added interface choreography rules, physical lighting/AgX/bevel/contact-shadow realism craft, exploded-view rules, and launch-film audio mixing guardrails.
+- **Template & Docs Updates (`assets/templates/project-design-profile.md`, `README.md`):** Added Video-as-Code engine, Companion Skills/MCP, and Asset License Log fields plus a Motion & Visual Craft pre-release sign-off checklist.
+
 ## [v1.0] - 2026-12-25
 
 ### Added

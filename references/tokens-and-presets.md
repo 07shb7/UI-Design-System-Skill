@@ -42,10 +42,8 @@ Switch project density by changing these semantic alias bindings, never by alter
 | `--pad-control-x` | `--space-3` (`12px`) | `--space-4` (`16px`) | `--space-6` (`24px`) |
 | `--pad-control-y` | `--space-2` (`8px`) | `--space-3` (`12px`) | `--space-3` (`12px`) |
 | `--pad-card` | `--space-4` (`16px`) | `--space-6` (`24px`) | `--space-8` (`32px`) |
-| `--pad-page-mobile` | `--space-4` (`16px`) | `--space-4` (`16px`) | `--space-4` (`16px`) |
-| `--pad-page-desktop` | `--space-6` (`24px`) | `--space-8` (`32px`) | `--space-12` (`48px`) |
-| `--grid-gutter-mobile` | `--space-4` (`16px`) | `--space-4` (`16px`) | `--space-4` (`16px`) |
-| `--grid-gutter-desktop` | `--space-4` (`16px`, Narrow) | `--space-6` (`24px`, Standard) | `--space-8` (`32px`, Wide) |
+| `--pad-page` *(`xs` / `sm` / `lg+`)* | `--space-4` / `--space-6` / `--space-6` (`16/24/24px`) | `--space-4` / `--space-6` / `--space-8` (`16/24/32px`) | `--space-4` / `--space-6` / `--space-12` (`16/24/48px`) |
+| `--grid-gutter` *(`xs–sm` / `md+` / `lg+`)* | `--space-4` / `--space-4` / `--space-4` (`16px`, Narrow) | `--space-4` / `--space-6` / `--space-6` (`16→24px`, Standard) | `--space-4` / `--space-6` / `--space-8` (`16→32px`, Wide) |
 
 ---
 
@@ -125,17 +123,36 @@ When building native SwiftUI/UIKit/AppKit apps, map directly to system Dynamic T
 
 All spatial motion runs inside `@media (prefers-reduced-motion: no-preference)` and collapses to `≤ 150ms` cross-fades or instant state changes when reduced motion is enabled.
 
+### Core Motion Tokens
+
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
 | `--duration-micro` | `100ms` | Button press compression (`scale(0.97)`), icon micro-pop |
-| `--duration-fast` | `180ms` | Hover elevation, border/color shifts, focus transitions |
-| `--duration-moderate` | `280ms` | Segmented control pill glide, tab switches, card tilt settle |
-| `--duration-expressive` | `480ms` | Modal/drawer entrance, 3D cover flip, staggered section reveals |
-| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | General property & state transitions (M3/HIG) |
-| `--ease-decelerate` | `cubic-bezier(0, 0, 0.2, 1)` | Incoming elements, drawers, scroll reveals |
-| `--ease-spring` | `cubic-bezier(0.22, 1.2, 0.36, 1)` | Tactile segmented pills, bookmarks, 3D card settles |
-| `--surface-glass` | Translucent surface + `blur(16px) saturate(180%)` | Sticky headers, floating audio/action docks, overlays |
+| `--duration-fast` | `180ms` | Small element transitions (`150–250ms` band): hover lift, border/color shifts, focus states |
+| `--duration-moderate` | `280ms` | Compound UI transitions (`250–320ms` band): segmented control pill glide, tab switches, dropdowns, card tilt settle, modal/sheet exits |
+| `--duration-expressive` | `480ms` | Modals, drawers, 3D cover flips, staggered section reveals (`400–600ms` band) |
+| `--duration-screen` | `500ms` | Full-view page transitions, launch-film scene transitions (`400–600ms` band) |
+| `--stagger-tight` | `30ms` | Dense sibling stagger (chips, compact list rows, grid tiles; `30–60ms` band) |
+| `--stagger-base` | `50ms` | Standard sibling stagger (cards, nav items, launch-film reveals; `30–60ms` band) |
+| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | General on-screen property & state transitions (M3/HIG) |
+| `--ease-decelerate` | `cubic-bezier(0, 0, 0.2, 1)` | **Entrances:** elements entering view slow smoothly to rest |
+| `--ease-accelerate` | `cubic-bezier(0.3, 0, 1, 1)` | **Exits:** elements leaving view speed away cleanly (asymmetric from enter) |
+| `--ease-spring` | `cubic-bezier(0.22, 1.2, 0.36, 1)` | Tactile segmented pills, bookmarks, toggles, 3D card settles |
+| `--glass-blur` | `blur(16px) saturate(180%)` | Frosted-glass `backdrop-filter` for sticky headers, floating audio/action docks, overlays |
 | `--perspective-stage` | `1200px` | 3D card tilt and interactive hero cover stack |
+
+### Authoritative Motion Selection Table (For Implementation, Audit & Sign-Off)
+
+| Interaction Type | Duration Token | Easing Token | Reduced-Motion Behavior |
+| :--- | :--- | :--- | :--- |
+| Button press / tap feedback | `--duration-micro` (`100ms`) | `--ease-standard` | Instant color/border shift (no scale) |
+| Small UI enter (tooltip, menu, chip) | `--duration-fast` (`180ms`, `150–250ms` band) | `--ease-decelerate` | `≤ 150ms` opacity fade only; `0ms` delay |
+| Small UI exit (dismiss toast/popover) | `--duration-fast` (`180ms`, `150–250ms` band) | `--ease-accelerate` | Instant or `≤ 120ms` opacity fade; `0ms` delay |
+| Sibling list / card cascade | `--duration-moderate` (`280ms`) + `--stagger-tight` (`30ms`) / `--stagger-base` (`50ms`) | `--ease-decelerate` | Zero stagger (`--stagger-*: 0ms`, `0ms` delay in CSS & JS); single simultaneous fade |
+| Segmented pill / active tab indicator | `--duration-moderate` (`280ms`, `250–320ms` band) | `--ease-spring` | Instant active-state swap |
+| Modal / sheet / full-screen enter | `--duration-expressive` (`480ms`) / `--duration-screen` (`500ms`, `400–600ms` band) | `--ease-decelerate` | `≤ 150ms` opacity fade only; `0ms` delay |
+| Modal / sheet / full-screen exit | `--duration-moderate` (`280ms`, `250–320ms` band) | `--ease-accelerate` | Instant or `≤ 120ms` opacity fade; `0ms` delay |
+| Scroll-scrubbed timeline / progress bar | Tied to scroll/clock `seek(time)` | `linear` (scrub-only exception) | Static keyframe poster / discrete step swap |
 
 ---
 
@@ -143,8 +160,8 @@ All spatial motion runs inside `@media (prefers-reduced-motion: no-preference)` 
 
 | Check | Requirement | Test Method |
 | :--- | :--- | :--- |
-| **Text Contrast** | `≥ 4.5:1` normal text; `≥ 3:1` large text (`≥ 24px` reg / `≥ 18.67px` bold) | Contrast checker on Light, Dark, and High Contrast themes |
-| **UI Component Contrast** | `≥ 3:1` for input borders, active toggles, icons, focus outlines | Inspect default, hover, focus, error, and selected states |
+| **Text & Essential Icon Contrast** | `≥ 4.5:1` normal text & small/essential standalone icons (`< 24px`); `≥ 3:1` large text (`≥ 24px` reg / `≥ 18.67px` bold) | Contrast checker on Light, Dark, and High Contrast themes |
+| **UI Component Contrast** | `≥ 3:1` for input borders, active toggles, large/non-essential icons (`≥ 24px`), focus outlines | Inspect default, hover, focus, error, and selected states |
 | **Hit Target Area** | `≥ 44×44px` touch/hybrid (`≥ 48×48px` mobile-first); `≥ 8px` target gap | Measure computed bounding box + padding in DevTools |
 | **Reflow & Zoom** | Zero horizontal scroll at `320px` width; no clipping at `200%` text size | Browser zoom 200%/400% + `320px` viewport emulation |
 | **Keyboard Flow** | Logical DOM/tab order; zero keyboard traps; visible `:focus-visible` ring | Complete primary user journey with keyboard only |

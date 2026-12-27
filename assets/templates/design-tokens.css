@@ -84,14 +84,18 @@
   --focus-ring-color: #005fcc;
 
   /* ------------------------------------------------------------------------
-     6. MOTION, DEPTH & GLASS DEFAULTS (APPLE HIG DEPTH)
+     6. MOTION, DEPTH & GLASS DEFAULTS (APPLE HIG DEPTH + CHOREOGRAPHY)
      ------------------------------------------------------------------------ */
   --duration-micro: 100ms;
   --duration-fast: 180ms;
   --duration-moderate: 280ms;
   --duration-expressive: 480ms;
+  --duration-screen: 500ms;
+  --stagger-tight: 30ms;
+  --stagger-base: 50ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1); /* entrances: slow to rest */
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1); /* exits: speed away cleanly */
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --perspective-stage: 1200px;
   --glass-blur: blur(16px) saturate(180%);
@@ -195,12 +199,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --stagger-tight: 0ms;
+    --stagger-base: 0ms;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

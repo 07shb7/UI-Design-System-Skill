@@ -1,6 +1,6 @@
 # UI Design System Skill (`ui-design-system`)
 
-A reusable, project-customizable AI agent skill for designing, building, and auditing professional user interfaces. Synthesized from six industry design systems with **Apple Human Interface Guidelines (HIG)** as the primary authority for usability, depth, and accessibility, enforcing **one non-conflicting `8px/4px` spacing scale**.
+A reusable, agent-portable, project-customizable AI agent skill for designing, building, animating, and auditing professional user interfaces. Synthesized from six industry design systems with **Apple Human Interface Guidelines (HIG)** as the primary authority for usability, depth, and accessibility, enforcing **one non-conflicting `8px/4px` spacing scale** and deterministic, environment-aware motion and 3D production workflows.
 
 ---
 
@@ -21,20 +21,32 @@ A reusable, project-customizable AI agent skill for designing, building, and aud
 
 ```text
 UI-Design-System-Skill/
-├── SKILL.md                                     # Main skill runbook (Configure, Build, Audit modes)
+├── SKILL.md                                     # Lean agent entry point & 4-mode workflow router
 ├── README.md                                    # Documentation & installation guide
 ├── CHANGELOG.md                                 # Version history
 ├── LICENSE                                      # MIT License
 ├── .gitattributes                               # Cross-platform LF normalization
 ├── references/
 │   ├── design-systems-comparison.md             # Complete 6-system matrix & conflict resolution guide
-│   ├── tokens-and-presets.md                    # Canonical spacing scale, density/type presets, motion & a11y specs
-│   └── creative-3d-motion-media.md              # 3D libraries, GSAP/Motion, Three.js/R3F, Blender & HyperFrames playbook
+│   ├── tokens-and-presets.md                    # Canonical spacing scale, density/type presets, motion mapping & a11y specs
+│   ├── creative-3d-motion-media.md              # Environment-aware Tier 1–4 decision tables, choreography, 3D realism & audio craft
+│   └── motion-production-workflows.md           # 6 deterministic agent playbooks, verification harness & companion skill protocol
 └── assets/
     └── templates/
-        ├── project-design-profile.md            # Fill-in customization profile (locks 1 scale, grid & mode per project)
-        └── design-tokens.css                    # Drop-in unified CSS custom properties + a11y utilities
+        ├── project-design-profile.md            # Fill-in customization profile (locks 1 scale, grid, mode & motion stack)
+        └── design-tokens.css                    # Drop-in unified CSS custom properties + motion & a11y utilities
 ```
+
+---
+
+## Four Agent-Portable Modes
+
+Designed for any AI model in any workspace using progressive disclosure (agents load only the reference files needed for the active mode):
+
+1. **Mode 1 — Configure:** Lock one spacing scale, density/typography mode, grid, and optional motion/3D/video stack in `DESIGN_PROFILE.md` + `design-tokens.css`.
+2. **Mode 2 — Design & Build:** Implement responsive screens and components with semantic layout primitives, asymmetric choreography tokens, full interaction states, and Apple HIG accessibility.
+3. **Mode 3 — Audit:** Run a 5-gate audit covering Spacing Integrity, Grid & Reflow (`320px`), Typography Discipline, Apple HIG Accessibility, and Motion & Visual Craft.
+4. **Mode 4 — Motion, 3D & Launch-Film Production:** Probe available local tooling (with a clean text-only handoff branch when render tools are unavailable), execute one production playbook (**1–5**: *Interface Launch Film*, *Studio 3D Product Showcase*, *Exploded "How It Works"*, *Reference Rhythm Extraction*, or *3D Realism Rescue*), and attach **Playbook 6 (Independent Visual Critic)** as the QA stage with deliverable-scoped gates.
 
 ---
 
@@ -44,13 +56,14 @@ UI-Design-System-Skill/
    - Strictly locked to `0, 2*, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96` (`px`, authored in `rem`; `2px` restricted to optical hairlines).
    - Off-scale values (`6, 10, 14, 18, 20, 22, 28, 36px`) are banned.
    - Switching density (**Productive**, **Standard**, **Expressive**) remaps semantic aliases (`--gap-stack`, `--pad-card`, `--grid-gutter`) onto the **same** scale.
-2. **Tiered 3D, Motion & Interactive Media Stack:**
+2. **Choreography, 3D Craft & Code-Driven Video Stack:**
+   - **Choreography Discipline:** Single-focus motion, asymmetric enter (`--ease-decelerate`) vs. exit (`--ease-accelerate`) curves, `100ms` micro / `150–250ms` small (`180ms` default) / `250–320ms` moderate (`280ms` default) / `400–600ms` screen (`480–500ms` defaults) durations, `30–60ms` allowed sibling staggers (`30ms` / `50ms` default tokens, zeroed under `prefers-reduced-motion`), and deterministic single-clock `seek(time)` timelines.
    - **Tier 1 (Default, zero deps):** Native CSS 3D (`perspective`, `preserve-3d`), CSS Scroll-Driven Animations, WAAPI, and frosted glass surfaces.
-   - **Tier 2 (Choreography & Physics):** **Motion** (`motion` / Framer Motion) and **GSAP + ScrollTrigger**.
-   - **Tier 3 (Real-Time 3D & State Machines):** **Three.js**, **React Three Fiber + `@react-three/drei`**, **Spline**, **Rive**, and **Theatre.js**.
-   - **Tier 4 (Cinema 3D & Interactive Web Video):** **Blender** (`.glb` or frame sequences/alpha WebM) + **HyperFrames** (`heygen-com/hyperframes`) paired with cue-synced accessible DOM hotspots.
+   - **Tier 2 (Choreography & Physics):** `Motion`, `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, and `transitions.dev`.
+   - **Tier 3 (Real-Time 3D, Shaders & Vectors):** `Three.js` / `R3F + drei`, `glTF-Transform`, `pmndrs/postprocessing` + `n8ao`, `camera-controls`, `paper-design/shaders`, `lygia`, `spark` (Gaussian Splats), `rapier`, `three-gpu-pathtracer`, `Spline`, `Rive`, and `Theatre.js`.
+   - **Tier 4 (Cinema 3D & Video-as-Code):** `Blender` (Cycles/OIDN/AgX + optional Blender MCP) + `HyperFrames`, `Remotion`, or `Motion Canvas` paired with cue-synced accessible DOM hotspots and stills-first QA gates.
 3. **Apple HIG Accessibility Gate:**
-   - `≥ 4.5:1` normal text & icon contrast, `≥ 3:1` large text & UI boundaries, `≥ 44×44px` touch targets with `≥ 8px` target gaps, `200%` text scaling + `320px` reflow, non-color status redundancy, full keyboard/focus management, `prefers-reduced-motion` fallbacks, and safe-area insets.
+   - `≥ 4.5:1` normal text & small/essential standalone icon (`< 24px`) contrast, `≥ 3:1` large text, large icons (`≥ 24px`), & UI boundaries, `≥ 44×44px` touch targets with `≥ 8px` target gaps, `200%` text scaling + `320px` reflow, non-color status redundancy, full keyboard/focus management, `prefers-reduced-motion` fallbacks, user-initiated audio only, and safe-area insets.
 
 ---
 
@@ -80,13 +93,15 @@ git clone https://github.com/07shb7/UI-Design-System-Skill.git .agents/skills/ui
 
 ### 3. Direct / Manual Usage
 - Point any coding assistant or reviewer directly to `SKILL.md` as the project's UI design standard.
-- Copy `assets/templates/project-design-profile.md` into your project docs (e.g., `docs/DESIGN_PROFILE.md`) to lock one spacing scale, grid, typography mode, and 3D/motion tier.
+- Copy `assets/templates/project-design-profile.md` into your project docs (e.g., `docs/DESIGN_PROFILE.md`) to lock one spacing scale, grid, typography mode, and motion/3D stack.
 - Copy `assets/templates/design-tokens.css` into your stylesheet architecture as your base token layer.
 
 ### Example Prompts
-- *"Use the `ui-design-system` skill in Configure Mode to create a `DESIGN_PROFILE.md` and `design-tokens.css` for this SaaS dashboard (Productive mode, 12-col grid)."*
-- *"Build this product page using the `ui-design-system` skill in Expressive mode with Tier 3 Three.js depth, GSAP scroll choreography, and full Apple HIG accessibility."*
-- *"Run the `ui-design-system` skill Audit Mode on `src/styles/` to flag off-scale spacing values and contrast or touch-target violations."*
+- *"Use `ui-design-system` in Mode 1 (Configure) to create a `DESIGN_PROFILE.md` and `design-tokens.css` for this SaaS dashboard (Productive mode, 12-col grid)."*
+- *"Use `ui-design-system` in Mode 2 to build this product page in Expressive mode with Tier 3 Three.js depth, GSAP scroll choreography, and full Apple HIG accessibility."*
+- *"Use `ui-design-system` in Mode 3 (Audit) on `src/styles/` to flag off-scale spacing values, motion easing issues, and contrast or touch-target violations."*
+- *"Use `ui-design-system` in Mode 4 (Interface Launch Film playbook) to storyboard and build a 15-second code-driven launch video from our real app screens with stills-first approval."*
+- *"Use `ui-design-system` in Mode 4 (3D Realism Rescue playbook) to diagnose why our Three.js product hero looks flat against this studio photo and fix the top 3 lighting/contact/material issues."*
 
 ---
 
