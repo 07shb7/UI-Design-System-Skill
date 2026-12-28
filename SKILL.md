@@ -22,19 +22,19 @@ Build, animate, and audit consistent, accessible, professional interfaces ground
 
 ---
 
-## Quick Mode & Reference Router (Load Only What You Need)
+## Quick Mode & Reference Router (Progressive Disclosure)
 
-Pick the matching mode first and read **only** its listed reference files to keep context lean:
+Treat modes as complementary lenses, not exclusive choices or a required sequence. Infer and apply every mode that fits the request, combine their references, and revisit a mode when evidence or implementation reveals a need. Do not ask the user to choose a mode. Read only the applicable references:
 
-| User Goal | Mode | Load These Files |
+| User Goal | Apply these modes | Load these files |
 | :--- | :--- | :--- |
-| New or unconfigured project needs tokens/profile | **Mode 1: Configure** | [references/tokens-and-presets.md](./references/tokens-and-presets.md), [assets/templates/project-design-profile.md](./assets/templates/project-design-profile.md), [assets/templates/design-tokens.css](./assets/templates/design-tokens.css) |
-| Build or restyle screens, layouts, components | **Mode 2: Design & Build** | Project's `DESIGN_PROFILE.md` (load [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) *only* if Tier 2–4 motion/3D/audio is requested) |
-| Review/fix existing UI, CSS, motion, or a11y | **Mode 3: Audit** | Target styles/components + [references/tokens-and-presets.md](./references/tokens-and-presets.md) (+ [references/motion-production-workflows.md](./references/motion-production-workflows.md) **Playbook 6** when auditing rendered visuals or motion) |
-| Product 3D showcase, exploded view, UI launch film, reference rhythm remake, or 3D realism rescue | **Mode 4: Motion & 3D Production** | [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md), [references/motion-production-workflows.md](./references/motion-production-workflows.md) (**Playbooks 1–5** for production + **Playbook 6** for QA) |
-| Explain or resolve cross-system design conflicts | **Reference** | [references/design-systems-comparison.md](./references/design-systems-comparison.md) |
+| New project, tokens/profile, or initial screen build | **Mode 1 + Mode 2** | [references/tokens-and-presets.md](./references/tokens-and-presets.md), [assets/templates/project-design-profile.md](./assets/templates/project-design-profile.md), [assets/templates/design-tokens.css](./assets/templates/design-tokens.css) |
+| Restyle screens or build UI | **Mode 2**, plus Mode 1 if profile/tokens are missing; Mode 3 for requested review | Project `DESIGN_PROFILE.md`; [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) only when motion/3D/media is relevant |
+| Audit or fix existing UI, CSS, motion, or accessibility | **Mode 3**, plus Mode 2 for fixes | Target files + [references/tokens-and-presets.md](./references/tokens-and-presets.md); [references/motion-production-workflows.md](./references/motion-production-workflows.md) Playbook 6 when rendered visuals or motion need review |
+| Interactive 3D showcase, launch film, motion-led interface, or scroll narrative | **Mode 2 and/or Mode 4 and/or Mode 5**, as applicable; add Mode 3 to audit | [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md); [references/cinematic-scroll-interfaces.md](./references/cinematic-scroll-interfaces.md) for scroll-led narrative; [references/motion-production-workflows.md](./references/motion-production-workflows.md) for relevant production/QA playbooks |
+| Explain or resolve cross-system design conflicts | Applicable mode(s) plus reference | [references/design-systems-comparison.md](./references/design-systems-comparison.md) |
 
-> **Environment Portability Rule:** This skill is designed for any AI model in any workspace. Never assume specific OS shells, agent harnesses, memory filenames, or installed binaries. Probe available tools in the current environment first, pick the lightest viable tier, and ask the user before installing missing dependencies or external companion skills.
+> **Environment Portability Rule:** Probe available tools and permissions, use the lightest viable approach, and never assume a shell, agent harness, memory filename, or installed binary. Text-only work still produces a useful blueprint and explicit verification handoff. Ask before installing missing dependencies or external companion skills.
 
 ---
 
@@ -44,27 +44,21 @@ These usability and accessibility rules apply to **every** project regardless of
 
 ### 1. Usability Principles (Apple HIG)
 - **Clarity:** Content is legible at every viewing distance; icons are unmistakable or paired with visible labels; hierarchy is immediately scannable top-to-bottom, leading-to-trailing.
-- **Deference:** Chrome and containers stay quiet so user content and primary actions lead; use translucent layered materials (`backdrop-filter`) rather than heavy opaque bars when appropriate.
-- **Depth & Tactile Craft:** Use distinct visual layers, elevation, subtle 3D perspective, responsive spring motion, and tactile micro-interactions (hover lift, specular sheen, active press compression, sliding active indicators) to make interfaces feel alive, direct, and physically grounded, never flat or wireframe-raw.
+- **Deference:** Chrome and containers stay quiet so user content and primary actions lead; choose materials that fit the content and environment rather than requiring translucency.
+- **Depth & Tactile Craft:** Use hierarchy, contrast, layering, elevation, imagery, or motion when they clarify content. Tilt, glass, specular sheen, and spring motion are optional techniques, never mandatory polish.
 - **User Control & Forgiveness:** Provide immediate, fluid feedback for every interaction (hover, press, loading, success, error), clear affordances, reversible actions (Undo), and explicit confirmation before destructive actions.
 - **Structural Hierarchy:** Use alignment to show peer relationships and indentation/containment to show parent-child hierarchy. Use CSS logical properties (`margin-inline`, `padding-block`) to support RTL localization cleanly.
 
-### 1b. Motion, Depth & Visual Polish Standards (Gated by Reduce Motion)
-Good spacing and accessibility are the **floor**, not the ceiling. Unless the user requests a minimal wireframe, every production interface MUST apply purposeful visual and interactive polish under `@media (prefers-reduced-motion: no-preference)`:
+### 1b. Purposeful Motion & Visual Craft (When It Serves the Task)
 
-- **Single-Focus Choreography:** Move one primary focal point at a time so the eye always knows where to look. Avoid simultaneous competing animations across unrelated regions.
-- **Asymmetric Easing:** Entering elements decelerate (`--ease-decelerate`); exiting elements accelerate (`--ease-accelerate`); state transitions use `--ease-standard`; tactile toggles/pills/settles use `--ease-spring`. Never use linear easing for UI state motion (reserve linear strictly for continuous scroll/video scrubs or progress meters).
-- **Duration & Stagger Discipline:** Follow the authoritative interaction table in [references/tokens-and-presets.md](./references/tokens-and-presets.md): micro press feedback `100ms` (`--duration-micro`), small UI transitions `150–250ms` (`--duration-fast` `180ms`), compound transitions & modal exits `250–320ms` (`--duration-moderate` `280ms`), whole-screen/modal/launch entrances `400–600ms` (`--duration-expressive` `480ms` / `--duration-screen` `500ms`), and sibling staggers `30–60ms` (`--stagger-tight` `30ms` / `--stagger-base` `50ms`, zeroed under `prefers-reduced-motion: reduce`).
-- **Tactile Interactive Controls:** Replace raw native widgets with crafted semantic controls (animated sliding-pill segmented controls, buttons with hover elevation + crisp active press `scale(0.97)` + clear focus/state transitions).
-- **Deterministic Single-Clock Motion:** For choreographed timelines, 3D camera moves, and launch videos, drive all motion as pure functions of time (`seek(time)`) from one master clock so every frame is reproducible, scrubbable, and testable.
-- **Stills-First Gate (Tier 3 & Tier 4):** Before animating 3D showcases, exploded views, or launch films, lock the storyboard by seconds and get `3–5` key stills approved (lighting and composition first, motion second).
-- **Spatial Depth & Real Visual Craft:** Apply multi-layered elevation, frosted glass (`backdrop-filter: blur(16px) saturate(180%)`), subtle 3D perspective tilt + specular light on featured cards/heroes, and art-directed imagery/SVGs/PBR scans, never flat placeholder boxes.
-- **Environment-Aware Tiered Stack:** Pick the lightest tier supported by the current workspace (details & fallbacks in [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md)):
-  - *Tier 1 (Default, zero deps):* CSS 3D (`perspective`, `preserve-3d`), CSS Scroll-Driven Animations, WAAPI.
-  - *Tier 2 (Choreography & Physics):* `Motion`, `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, `transitions.dev`.
-  - *Tier 3 (Real-Time 3D, Shaders & Interactive Vectors):* `Three.js` / `R3F + drei`, `glTF-Transform`, `pmndrs/postprocessing` + `n8ao`, `camera-controls`, `paper-design/shaders` / `lygia`, `spark` (Gaussian Splats), `rapier`, `three-gpu-pathtracer`, `Spline`, `Rive`, `Theatre.js`.
-  - *Tier 4 (Cinema 3D & Code-Driven Video):* `Blender` (Cycles/OIDN/AgX + optional Blender MCP) + video-as-code (`HyperFrames` for HTML/CSS/GSAP, `Remotion` for React, `Motion Canvas` for technical explainers) paired with cue-synced, accessible DOM overlays.
-- **Graceful Degradation:** All 3D tilt, WebGL scenes, scroll-scrubbed videos, spring bounces, and scroll reveals MUST collapse cleanly to static posters or subtle `≤ 150ms` opacity fades under `prefers-reduced-motion: reduce`.
+Motion and depth are design tools, not a polish quota. Keep the default interface usable without motion, then add only movement that communicates state, causality, hierarchy, or progress. Keep one focal interaction at a time; a coherent group may move together when it has one clear purpose. Use the project profile and [references/tokens-and-presets.md](./references/tokens-and-presets.md) for project-specific values rather than prescribing exact timings, fonts, or colors globally.
+
+- Use asymmetric enter/exit easing where it improves comprehension; reserve linear motion for continuous progress or direct scroll/time mapping. Springs, tilt, glass, parallax, and stagger are optional, never requirements.
+- Keep interactive controls semantic, stable, and understandable; do not replace native controls just to animate them.
+- Use deterministic `seek(time)` timelines when reproducible scrubbing or rendered output requires them, not for ordinary interface transitions.
+- Storyboard and request still approval only for deliverables whose risk or cost justifies it. Scope render budgets, frame metrics, encoding, and visual critic gates to the relevant rendered deliverable.
+- Select an appropriate tier from [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md), including a static or text-only route when tools are unavailable.
+- Respect reduced motion with static content or a concise state change; never make essential information depend on animation.
 
 ### 2. Accessibility Floor (Zero Exceptions)
 - **Color Contrast:**
@@ -151,7 +145,9 @@ Always use semantic type roles with composite properties (size + line-height + w
 
 ---
 
-## Executable Workflows (4 Modes)
+## Executable Workflows (5 Complementary Modes)
+
+Apply all modes relevant to the task. They are not mutually exclusive and have no mandatory order: combine references, revisit decisions as the work develops, and never ask the user to pick a mode.
 
 ### Mode 1: Configure a Project Design Profile
 - **Inputs:** Target platform(s), density/typography mode, grid/shell, scale lock, brand + creative/video stack overrides (infer from existing repo when possible; confirm missing choices).
@@ -172,7 +168,7 @@ Always use semantic type roles with composite properties (size + line-height + w
 - **Inputs:** Target screen/component spec + project's `DESIGN_PROFILE.md` (if absent, apply **Standard Mode** + **Unified 8px/4px Scale** and state that default explicitly).
 - **Steps:**
   1. Build layouts with semantic primitives (`Stack`, `Inline`, `Grid`, `Container`, `Pane`) mapped exclusively to spacing tokens, with zero arbitrary spacing pixels.
-  2. Apply Section `1b` motion/depth polish using the locked motion tokens (`--ease-decelerate` on enter, `--ease-accelerate` on exit, `--ease-spring` on tactile controls, `--stagger-*` on sibling reveals). Load [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) if Tier 2–4 motion, 3D, shaders, or audio is involved.
+  2. Add only purposeful motion/depth that clarifies state or content. Load [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) when motion, 3D, shaders, or audio is relevant; also apply Mode 5 for cinematic scroll storytelling.
   3. Implement all interactive and content states: **default, hover, focus-visible, active, disabled, loading, empty, and error**.
 - **Gate:** Verify responsive reflow (`320px`), contrast (`4.5:1` / `3:1`), hit targets (`≥ 44×44px`), keyboard flow, and `prefers-reduced-motion: reduce`.
 - **Outputs:** Production components/styles compliant with the locked profile.
@@ -189,9 +185,9 @@ Always use semantic type roles with composite properties (size + line-height + w
      - Full keyboard navigation + visible `:focus-visible` ring (`≥ 2px`, `2px` offset)
      - No color-only state indicators; `prefers-reduced-motion` respected (including zeroed delays/staggers); `200%` text scaling without clipping; safe area insets on mobile
   5. **Motion & Visual Craft Gate:**
-     - Duration, easing asymmetry, and reduced-motion behavior match the authoritative interaction table in [references/tokens-and-presets.md](./references/tokens-and-presets.md) (`100ms` micro presses, `150–250ms` small elements / default `180ms`, `250–320ms` compound/exits / default `280ms`, `400–600ms` screen entrances / defaults `480–500ms`, and `30–60ms` allowed sibling staggers / default tokens `30ms` & `50ms`, zeroed under reduced motion); GPU-composited properties only
+     - Motion behavior follows the project profile when present. If no profile exists, use [references/tokens-and-presets.md](./references/tokens-and-presets.md) as adaptable defaults, not exact requirements; select properties for the effect and target devices rather than requiring GPU-composited properties.
      - Single-focus motion with no competing simultaneous animations
-     - When auditing rendered screens, 3D scenes, or motion frames, run **Playbook 6 (Independent Visual Critic)** in [references/motion-production-workflows.md](./references/motion-production-workflows.md) (hero + all four corners at full size, phone-size legibility on launch films, and `sources.md` license hygiene)
+     - For rendered deliverables that need image-based visual QA, use **Playbook 6 (Independent Visual Critic)** in [references/motion-production-workflows.md](./references/motion-production-workflows.md). Ordinary screens and scroll interfaces do not require it; scope checks to the deliverable.
 - **Outputs:** Prioritized findings list with exact file/line fixes and `pass` / `fail` / `not applicable` / `blocked` status per gate.
 
 ### Mode 4: Motion, 3D & Launch-Film Production
@@ -199,13 +195,26 @@ Always use semantic type roles with composite properties (size + line-height + w
 - **Steps:**
   1. Load [references/creative-3d-motion-media.md](./references/creative-3d-motion-media.md) and [references/motion-production-workflows.md](./references/motion-production-workflows.md).
   2. **Environment Probe:** Detect available local runtimes/tools (Node, Python, FFmpeg, Blender, headless browser, GPU, and image inspection). Select the lightest supported tier; if running text-only or read-only without render tools, follow the **No-Tools Handoff Branch** in `motion-production-workflows.md`. Wait for user approval before installing missing tools.
-  3. **Pick & Run One Production Playbook (Playbooks 1–5):** Select the matching workflow (*1: Interface Launch Film*, *2: Studio 3D Product Showcase*, *3: Exploded "How It Works"*, *4: Reference Rhythm & Curve Extraction*, or *5: 3D Realism Rescue*).
-  4. **Enforce Deliverable-Scoped Stop Gates & Attach Playbook 6 (QA):**
-     - *Gate A (Stills First, Playbooks 1–4):* Storyboard by seconds (`story.md`) → get approval on `3–5` key stills before animating. *(For Playbook 5 still triage, use before/after stills directly.)*
+  3. **Pick Relevant Production Playbooks (1–5):** Select one or combine workflows as the deliverable requires (*1: Interface Launch Film*, *2: Studio 3D Product Showcase*, *3: Exploded "How It Works"*, *4: Reference Rhythm & Curve Extraction*, or *5: 3D Realism Rescue*).
+  4. **Apply Deliverable-Scoped Gates & QA:**
+     - *Gate A (Stills, when useful):* Storyboard relevant scenes. Request review only when the user asks or production risk/cost warrants it. For Playbook 5 triage, use before/after stills when visual review is needed.
      - *Gate B (Render Budget & Manifest, Multi-Frame Video/Sequence Deliverables Only):* Time 1 full-quality frame, report total render time, and write a manifest-keyed resumable render before multi-frame exports.
-     - *Gate C (Quantitative + Independent Visual Critic QA, All Deliverables):* Verify single-clock `seek(time)` continuity and run numerical jump/flicker checks for animated deliverables; run **Playbook 6 (Independent Visual Critic)** on full-res outputs; confirm HIG accessibility & `prefers-reduced-motion` fallbacks (mark checks `blocked` if image inspection or runtime verification is unavailable).
+     - *Gate C (Scoped QA):* Use deterministic continuity and jump/flicker checks for rendered animation or sequences that need them; use Playbook 6 for image-based visual QA when relevant. Confirm applicable accessibility and reduced-motion behavior; mark unavailable checks `blocked` rather than inferring a pass.
 - **Outputs (Scoped to Deliverable):**
   - *Animated Launch Film / Video Sequence:* Reproducible single-clock scene code, `story.md`, `sources.md`, verification sheet/metrics, encoded video (`H.264`, `yuv420p`), and static poster fallback.
   - *Interactive Web 3D / Exploded Showcase:* Optimized `.glb`/scene component, accessible keyboard controls, `sources.md`, and static poster + reduced-motion fallback.
   - *Still-Image Realism Rescue (Playbook 5):* Diagnosed defect list, updated scene/shader edits, side-by-side before/after stills, and Playbook 6 critic report.
   - *No-Tools / Read-Only Environment:* `story.md`, implementation blueprint, and verification handoff checklist with unexecuted checks marked `blocked`.
+
+### Mode 5: Composable Design Guides & Cinematic Scroll Interfaces
+
+- **Trigger:** Apply when the requested experience uses scroll position to reveal, explain, compare, or transform content as a narrative, guided walkthrough, or data story. This mode complements Modes 1–4; it does not replace them. A page with ordinary document scrolling does not trigger Mode 5.
+- **Inputs:** User goal and evidence/data if relevant, content order, existing profile and implementation, supported browsers/devices, and available tooling. Infer the simplest working scope; do not ask the user to choose a mode or effects.
+- **Steps:**
+  1. Load [references/cinematic-scroll-interfaces.md](./references/cinematic-scroll-interfaces.md) and any applicable profile, token, motion, or production references. Combine applicable modes and revisit them as needed.
+  2. Storyboard scenes as `understanding → change → handoff`: what the audience should understand, what changes on scroll, and what is handed to the next scene. Record entry/exit meaning, start/hold/settle states, reversibility, content fallback, and data source for each scene.
+  3. Implement native, reversible scrolling. Keep semantic content in normal flow, preserve browser scroll and keyboard/touch behavior, and make scene state a pure, seekable function of scroll progress where animated. Support forward/reverse traversal, partial entry, fast reversal, settle, and restored scroll.
+  4. For data stories, derive every visual and numeric representation from the same real state. Keep labels and controls stable while values update; explain the source and meaning of the state.
+  5. Check static baseline, reduced motion, short viewport, both sides of actual breakpoints, keyboard/touch scrolling, and restoration. In text-only environments, provide the storyboard and an explicit implementation/verification handoff; mark unavailable runtime checks `blocked`.
+- **Gates:** No scroll hijacking, hidden essential content, fake data, forced motion, clipped controls, or project-specific global timing/font/color rules. Use one focal interaction at most; motion must explain content. Scope expensive production gates to the deliverable that needs them.
+- **Outputs:** Scene storyboard plus implementation or portable blueprint, source/data mapping where applicable, and a concise verification record with pass/fail/not applicable/blocked status.

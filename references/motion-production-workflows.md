@@ -1,6 +1,6 @@
 # Agent Motion & 3D Production Workflows
 
-> **Read this when:** Executing **Mode 4 (Motion, 3D & Launch-Film Production)**: building an interface launch film, studio 3D product showcase, exploded hardware walkthrough, reference-rhythm remake, or 3D realism rescue.
+> **Read this when:** A deliverable needs production guidance for an interface launch film, studio 3D product showcase, exploded walkthrough, reference-rhythm remake, or 3D realism rescue. Scroll-led interfaces also use [cinematic-scroll-interfaces.md](./cinematic-scroll-interfaces.md); modes complement each other.
 >
 > **Environment-Portable Design:** Every workflow below is structured as a deterministic state machine (`Inputs → Environment Probe → Steps → Stop Gates → Verification`) that any AI model can execute in any environment without relying on specific OS shells, proprietary agent harnesses, or pre-installed tools.
 
@@ -53,19 +53,19 @@ Build only the scripts needed for the active deliverable:
 
 ## 3. Production Playbooks (1–5) & QA Critic Protocol (6)
 
-Pick **one production playbook (1–5)** matching the deliverable, then attach **Playbook 6** as the QA stage (also used by Mode 3 when auditing rendered visuals or motion). Follow each playbook's deliverable-scoped gates strictly.
+Use the production playbook(s) relevant to the deliverable; combine this guidance with applicable design, scroll, and audit modes. Use **Playbook 6** for rendered visual QA when the deliverable needs it (and in Mode 3 when auditing rendered visuals or motion), not as a universal gate. Follow deliverable-scoped gates only.
 
 ---
 
 ### Playbook 1: Interface Launch Film
 - **Trigger:** User wants a product launch video, feature teaser, or animated UI showcase built from real app screens in code.
-- **Inputs:** Live app URL, component source, or real screenshots + the **one hero moment** to communicate + target duration (`10–20s`) & aspect ratio (`16:9` desktop or `4:5` / `9:16` social/mobile).
+- **Inputs:** Live app URL, component source, or real screenshots; the hero moment; and the requested delivery duration/aspect ratio when specified. Use sensible project-fit defaults if unspecified.
 - **Steps:**
   1. Choose the video-as-code engine and state why in 1 line: **HyperFrames** (HTML/CSS/GSAP), **Remotion** (existing React components), or **Motion Canvas** (conceptual/diagrammatic UI).
   2. Write `story.md` as a second-by-second table (`Second | What Viewer Sees | What They Understand`). Use **real copy and real UI states** from the app, never lorem ipsum or invented features.
-  3. Generate **5 key stills** (opening frame already in motion, setup, hero interaction, payoff, closing frame).
-  4. **STOP GATE A:** Wait for user approval on stills before animating.
-  5. Build all animation on **one deterministic clock (`seek(time)`)** following the authoritative interaction table in [tokens-and-presets.md](./tokens-and-presets.md): one focal movement at a time, decelerate enter / accelerate exit, `100ms` micro press, `150–250ms` small elements (`180ms`), `250–320ms` compound/exit shifts (`280ms`), `400–600ms` full-screen entrances (`480–500ms`), `30–60ms` sibling stagger (`30–50ms`, zeroed under reduced motion), curved pointer path with hover pause before tap, camera moves closer to the action instead of cutting away.
+  3. Generate a small set of key stills appropriate to the film and its risk (for example: opening, setup, hero interaction, payoff, closing).
+  4. **STOP GATE A:** Request approval before animation when the user requested review or production risk justifies the checkpoint; otherwise proceed with a documented storyboard.
+  5. For rendered film timelines, use one deterministic clock (`seek(time)`). Follow the project profile when present; otherwise adapt the defaults in [tokens-and-presets.md](./tokens-and-presets.md) to the content and interaction. Use one focal movement at a time; pointer paths and camera moves are optional craft choices, not requirements.
   6. Render frame-by-frame (never noisy live screen recording), generate contact sheet, and encode MP4 + static poster.
 - **Verification:**
   - Readability check at phone preview width (every label/headline clearly legible).
@@ -81,10 +81,10 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
   1. Write down measured proportions, seams, ports, and material zones before modeling or configuring `.glb` assets.
   2. Enforce physical craft: micro-bevel every hard edge, assign physically accurate PBR materials (directional brushed grain, plastic micro-roughness, glass thickness), and add subtle contact wear only where hands touch.
   3. Set up studio lighting **before** adding fine details: 1 large soft side key light, 1 narrow rim/edge light, 1 reflection card for specular metals, AgX tone mapping, and grounded contact shadows.
-  4. Generate **3 stills** (opening, hero silhouette, detail angle).
-  5. **STOP GATE A:** Compare rendered still side-by-side against reference photos and get user approval before animating.
-  6. Animate **one clear motion idea** only (light sweep *or* lid/hinge reveal *or* one slow camera arc, never all three). Start already moving, decelerate into the hero frame, hold `~0.5s`, and seamlessly loop back to frame 0.
-  7. **STOP GATE B (if pre-rendering):** Time 1 final-quality frame, report total render time, and confirm before full sequence render.
+  4. Generate stills when they help review or de-risk the deliverable.
+  5. Request still review only when the user asks or production risk/cost warrants a checkpoint.
+  6. If animation is part of the deliverable, use one clear motion idea at a time. Choose an appropriate start, settle, and ending; loop only when the deliverable calls for it. Interactive scenes need not autoplay or loop.
+  7. For pre-rendering, time one final-quality frame and report the estimate when useful for planning; seek confirmation only when requested or the render cost/risk warrants it.
 - **Verification:**
   - Side-by-side full-res check against reference photos: fix outline/proportions first, lighting second, materials third.
   - For web delivery: optimize `.glb` with `glTF-Transform` (`< 3MB`), verify static poster + `prefers-reduced-motion` freeze.
@@ -97,16 +97,12 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
 - **Steps:**
   1. Write a structured part manifest (`Part Name | Material | Mount Axis | Role`) in `story.md`.
   2. Model/separate every part as an independent named object with its own material and pivot.
-  3. Generate **3 stills** (closed hero, mid-explosion stack, internal close-up).
-  4. **STOP GATE A:** Confirm proportions, lighting, and tight stack spacing (compact gaps feel engineered; wide scattered clouds look amateur).
-  5. Choreograph a 4-beat single-clock timeline:
-     - *Beat 1 (0–15%):* Closed device already in subtle motion.
-     - *Beat 2 (15–40%):* Staggered disassembly strictly along mount axes (outer parts first; screws rotate as they withdraw).
-     - *Beat 3 (40–75%):* Camera focuses on the primary working mechanism in action.
-     - *Beat 4 (75–100%):* Reassemble crisply back to frame 0 for a seamless loop.
-  6. For interactive web delivery, expose keyboard-focusable `<button>` camera chapter pills + an **Explode / Assemble** toggle (`≥ 44×44px` hit targets).
+  3. Generate representative stills when useful for review or implementation.
+  4. Request approval only when the user asks or production risk/cost warrants a checkpoint.
+  5. For a rendered sequence, a four-part timeline can show the closed device, disassembly, working mechanism, and reassembly. Stagger only when it clarifies the sequence; looping is optional and only for deliverables that call for it.
+  6. For interactive web experiences, expose keyboard-focusable `<button>` camera chapter pills + an **Explode / Assemble** toggle (`≥ 44×44px` hit targets); do not require an autoplaying, looping, or staggered animation.
 - **Verification:**
-  - Run **Playbook 6 (Independent Visual Critic)** without providing the part manifest: ask the critic to explain how the device works purely from the frames. If the explanation is wrong, fix the visual staging.
+  - For rendered/production deliverables, run **Playbook 6 (Independent Visual Critic)** without providing the part manifest: ask the critic to explain how the device works purely from the frames. If the explanation is wrong, fix the visual staging. For interactive delivery, use an equivalent comprehension check of the live experience instead.
 
 ---
 
@@ -122,8 +118,8 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
      - Top 5 color shares plus darkest/mid/brightest luminance tones.
      - Event cadence (seconds between visual changes and longest still hold).
   2. Summarize in `≤ 5` lines *why* the rhythm works.
-  3. Map the user's original story onto the measured beat sheet (`story.md`) and produce **3 stills**.
-  4. **STOP GATE A:** User approves stills before full build.
+  3. Map the user's original story onto the measured beat sheet (`story.md`); produce stills when useful for review or implementation.
+  4. Request still approval only when the user asks or production risk/cost warrants a checkpoint.
   5. Build the original animation on a single clock (`seek(time)`), then run the **exact same measurement script** on the output and compare both tables side-by-side.
 - **Verification:**
   - Fix the largest timing, framing, or tonal variance between reference table and output table before final export.
@@ -149,7 +145,7 @@ Pick **one production playbook (1–5)** matching the deliverable, then attach *
 ---
 
 ### Playbook 6: Independent Visual Critic Protocol *(QA Stage for Mode 3 & Mode 4)*
-- **Trigger:** Mandatory QA stage after key stills, before long renders, and before final handoff in Mode 4 (Playbooks 1–5), and in Mode 3 whenever auditing rendered screens, 3D scenes, or motion frames.
+- **Trigger:** Use for key stills, costly renders, and final handoff when an image-based deliverable needs independent visual QA; use in Mode 3 when auditing rendered screens, 3D scenes, or motion frames. It is not required for ordinary UI or scroll work.
 - **Execution Mode (Environment-Portable):**
   - *If your environment supports subagents or fresh threads with vision:* Pass **only** the rendered full-resolution stills/frames (and reference photo if applicable) to a **fresh reviewer with zero implementation history**.
   - *If running single-agent with vision:* Perform an explicit cold-read audit directly on the exported image files; never judge from memory or source code alone.

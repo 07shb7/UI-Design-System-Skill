@@ -10,7 +10,7 @@ Always probe the workspace first and pick the **lightest tier** supported by the
 
 | Tier | Use When | Required Environment | Primary Stack | Fallback if Unavailable | Reduced-Motion Fallback |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Native UI Depth** *(Default)* | Tactile cards, 3D cover decks, frosted glass, sliding pills, scroll reveals | Browser CSS/JS only (zero deps) | **CSS 3D** (`perspective`, `preserve-3d`), **CSS Scroll-Driven Animations**, **WAAPI** | Always available | Disable 3D tilt/parallax; `≤ 150ms` opacity fade |
+| **Tier 1: Native UI Motion & Depth** *(Default)* | Purposeful UI transitions, optional tactile details, or scroll-linked scenes | Browser CSS/JS only (zero deps) | CSS transitions, **CSS Scroll-Driven Animations**, **WAAPI**; use CSS 3D only when it serves the content | Always available | Static or concise state change; essential content remains available |
 | **Tier 2: Choreography & Physics** | Shared-element transitions, smooth scroll storytelling, Lottie/micro-interactions, complex timelines | Node / bundler or CDN | **Motion** (`motiondivision/motion`), **GSAP + ScrollTrigger**, **Lenis**, **Anime.js**, **dotLottie**, **transitions.dev** | Drop to Tier 1 WAAPI + CSS transitions | `MotionConfig reducedMotion="user"` or `gsap.matchMedia()` |
 | **Tier 3: Real-Time 3D, Shaders & Vectors** | Interactive 3D product viewers, custom shaders, Gaussian splats, physics toys, state-machine vectors | WebGL/WebGPU browser + bundler | **Three.js** / **R3F + drei**, **glTF-Transform**, **pmndrs/postprocessing** + **n8ao**, **camera-controls**, **paper-design/shaders**, **lygia**, **spark**, **rapier**, **Spline**, **Rive**, **Theatre.js** | Pre-rendered WebP/AVIF sequence or high-res interactive DOM hotspots | Static high-res poster frame + keyboard-accessible DOM controls |
 | **Tier 4: Cinema 3D & Code-Driven Video** | Photorealistic product reveals, exploded hardware films, deterministic UI launch films, cue-synced video chapters | Headless browser + FFmpeg (+ Blender + GPU for Cycles 3D) | **Blender** (Cycles/OIDN/AgX + optional Blender MCP) + **HyperFrames** / **Remotion** / **Motion Canvas** | Render interactive Tier 3 WebGL scene or Tier 2 HTML launch demo | Static keyframe chapter gallery with full text & keyboard navigation |
@@ -25,8 +25,8 @@ Use these lookup tables to make a single deterministic library choice without bl
 | Goal | Recommended Pick | Lighter Fallback | Notes |
 | :--- | :--- | :--- | :--- |
 | React springs, layout & shared-element motion | `motiondivision/motion` | CSS transitions + View Transitions API | Always wrap app in `<MotionConfig reducedMotion="user">` |
-| Framework-agnostic timelines & scroll scrubbing | `greensock/GSAP` (+ ScrollTrigger) | CSS Scroll-Driven Animations | Clean up inside `gsap.matchMedia()` |
-| Silky inertial smooth scrolling for editorial pages | `darkroomengineering/lenis` | Native CSS smooth scroll | Disable under `prefers-reduced-motion: reduce`; never hijack native keyboard/a11y scroll |
+| Framework-agnostic timelines & scroll-linked scenes | `greensock/GSAP` (+ ScrollTrigger) | Native CSS scroll timelines or direct progress mapping | Preserve native scroll; clean up inside `gsap.matchMedia()` |
+| Optional scroll feel for editorial pages | `darkroomengineering/lenis` | Native browser scrolling (preferred) | Never hijack wheel, touch, keyboard, or browser restoration; omit if it complicates access or reversibility |
 | Lightweight staggered JS choreography | `juliangarnier/anime` | WAAPI | Great when React/GSAP isn't needed |
 | Crafted UI micro-transitions & easing presets | `Jakubantalik/transitions.dev`, `gre/bezier-easing` | Design-system CSS easing tokens | Use exact cubic-bezier curves instead of hand-tuned approximations |
 | Lightweight vector micro-animations / state machines | `LottieFiles/dotlottie-web` (playback) or `rive-app/rive-wasm` (interactive states) | Inline animated SVG | Prefer Rive for interactive state machines; dotLottie for compact After Effects exports |
@@ -63,26 +63,21 @@ Use these lookup tables to make a single deterministic library choice without bl
 
 ## 3. Interface Motion Choreography Rules
 
-Apply these concrete rules to every Tier 1–4 interface animation and UI launch film:
+Apply these rules when motion is relevant to the Tier 1–4 interface or media deliverable. They do not require motion in a static interface:
 
-1. **Single-Focus Attention:** Move one primary focal element at a time. When multiple elements must appear together, group them with tight directional staggers (`30–60ms`) rather than independent competing motions.
+1. **Single-Focus Attention:** Keep at most one focal interaction moving at a time. Move a coherent group together only when it communicates one idea; stagger is optional.
 2. **Asymmetric Easing:**
    - **Entering:** Decelerate into place (`--ease-decelerate`).
    - **Exiting:** Accelerate cleanly out of view (`--ease-accelerate`).
-   - **State shifts:** Smooth standard curve (`--ease-standard`) or controlled spring (`--ease-spring`).
+   - **State shifts:** Use a standard curve; spring motion is optional and should clarify the state rather than decorate it.
    - **No linear UI motion:** Reserve `linear` strictly for continuous scroll/video scrubbing, progress bars, or constant-velocity ambient loops.
-3. **Timing Bounds (Authoritative Table in [tokens-and-presets.md](./tokens-and-presets.md)):**
-   - Micro press/icon feedback: `100ms` (`--duration-micro`).
-   - Small UI elements (tooltips, popovers, buttons, list items): `150–250ms` (`--duration-fast` `180ms`).
-   - Compound controls, tab/pill glides & modal exits: `250–320ms` (`--duration-moderate` `280ms`).
-   - Whole-screen, modal, or launch-film entrances: `400–600ms` (`--duration-expressive` `480ms` / `--duration-screen` `500ms`).
-   - Neighbor/sibling staggers: `30–60ms` (`--stagger-tight` `30ms` / `--stagger-base` `50ms`). Always zero out stagger delays in both CSS and JS timelines (GSAP/Motion/WAAPI) when `prefers-reduced-motion: reduce` is active.
+3. **Project-Fit Timing:** Follow the project's motion profile when present. The values in [tokens-and-presets.md](./tokens-and-presets.md) are adaptable defaults only when no project values exist; tune durations and easing to the interaction, content, platform, and user preference. Stagger is optional; remove nonessential delays under reduced motion.
 4. **Natural Pointer & Camera Motion (Launch Demos):**
    - Animate demo cursors or touch indicators along a gentle curve, pause briefly on target hover (`80–150ms`), then compress (`scale(0.97)`) on click/tap.
    - Move the camera closer to the active interaction rather than hard-cutting away from it.
    - Keep every word readable at mobile/phone scale before exporting.
-5. **Deterministic Single-Clock Architecture:**
-   - Write all choreographed timelines as pure functions of elapsed time (`seek(time)`) driven by one clock/file. Any frame `t` must render identically in live scrubbing, screenshot capture, and headless video export.
+5. **Deterministic Mapping When Needed:**
+   - For scroll-linked scenes, derive output directly from current native scroll progress so the same position yields the same state in either direction. Use a pure `seek(time)` clock for rendered timelines or other work that requires frame reproducibility.
 
 ---
 
@@ -101,8 +96,8 @@ Prevent "flat plastic 3D" in Three.js, R3F, Spline, and Blender scenes by enforc
    - **Real data over invented shapes:** Prefer real PBR scans/HDRIs (Poly Haven, ambientCG) and break visible texture tiling by mixing 2–3 rotated texture scales. Log every third-party asset and its license in `sources.md`.
 3. **Product & Exploded-View Motion Rules:**
    - **One motion idea per shot:** Move the light *or* open the hardware *or* perform one calm camera orbit, never all three simultaneously.
-   - **Move from frame 0:** Start already in gentle motion, decelerate into the hero angle, hold for `~0.5s`, and seamlessly loop last frame back to first where appropriate.
-   - **Exploded "How It Works" geometry:** Separate parts strictly along their real mount axes (outer shells first, fasteners/screws rotating as they exit). Keep exploded gaps tight: a compact stack feels precision-engineered, while a wide floating cloud looks broken.
+   - **Motion when useful:** For a rendered film or turntable, choose a deliberate start, settle, and ending; use a seamless loop only when the deliverable calls for one. Interactive scenes need not autoplay, loop, or begin in motion.
+   - **Exploded "How It Works" geometry:** When applicable, separate parts along their real mount axes (outer shells first, fasteners/screws rotating as they exit). Keep exploded gaps tight: a compact stack feels precision-engineered, while a wide floating cloud looks broken.
 
 ---
 
@@ -110,10 +105,10 @@ Prevent "flat plastic 3D" in Three.js, R3F, Spline, and Blender scenes by enforc
 
 Combine **Blender** (Cycles/OIDN/AgX) with **HyperFrames**, **Remotion**, or **Motion Canvas** using one of three production architectures:
 
-### Architecture A: Scroll-Scrubbed 3D Product Storytelling (Apple Product Page Pattern)
-1. **Author & Render 3D Motion:** Animate camera/materials/lighting in Blender (Cycles with real `180°` shutter motion blur and Open Image Denoise using **albedo + normal passes** so fine textures don't smear). Export either a numbered **WebP/AVIF sequence** (instant forward/reverse canvas scrubbing) or dense-keyframe **alpha WebM / all-intra MP4** (`ffmpeg -g 1 -movflags +faststart`).
-2. **Composite UI Layer (Optional):** Overlay typography, callouts, and brand transitions in HyperFrames/Remotion and verify contrast.
-3. **Bind Scrubbing on the Web:** Draw frames onto `<canvas>` (or scrub `video.currentTime`) via **GSAP ScrollTrigger** (`scrub: true`) or pointer drag, syncing accessible DOM headlines and CTA buttons to scroll progress thresholds.
+### Architecture A: Scroll-Linked 3D Product Storytelling
+1. **Author the scene:** When rendered 3D is justified, animate camera/materials/lighting in Blender or a real-time scene. Export a sequence or suitable video only when the delivery requires it; otherwise prefer a lightweight live scene or static imagery.
+2. **Keep content in the DOM:** Overlay semantic headlines, callouts, and controls in normal document flow and preserve contrast.
+3. **Bind scroll without taking it over:** Map native scroll progress to the scene using CSS scroll timelines or a direct progress mapping (GSAP only if needed). Keep content meaningful without script/media and make reverse traversal deterministic.
 
 ### Architecture B: Cue-Synced Interactive & Branching Video
 1. **Separate Pixels from Interactive Controls:** Never bake clickable buttons into video pixels.
@@ -140,11 +135,11 @@ Combine **Blender** (Cycles/OIDN/AgX) with **HyperFrames**, **Remotion**, or **M
 
 ## 7. Performance & Apple HIG Accessibility Guardrails
 
-- **GPU-Composited Properties Only:** Animate `transform`, `opacity`, and `clip-path`. Avoid per-frame layout-thrashing animations (`width`, `height`, `top`, `left`, heavy `box-shadow` repaints).
+- **Animation Performance:** Prefer `transform` and `opacity` for frequent motion. Avoid per-frame layout work and expensive repaints; choose properties according to the effect and verify on target devices.
 - **Asset & Frame Budgets:**
   - Lazy-load WebGL canvases, `.glb` models, and non-hero videos via `IntersectionObserver`.
   - Provide a lightweight static `poster` image for every video and 3D canvas so LCP stays fast.
   - Pause off-screen `requestAnimationFrame` loops and WebGL renderers when scrolled out of view or when `document.hidden === true`.
 - **Apple HIG Accessibility Parity (Non-Negotiable):**
   - Every interactive 3D hotspot or video cue MUST map to a real keyboard-focusable `<button>` with visible `:focus-visible` ring, `≥ 44×44px` hit target, and descriptive `aria-label`.
-  - Under `@media (prefers-reduced-motion: reduce)`, freeze scroll-scrubbed videos on their keyframe poster, disable 3D tilt/auto-orbit/smooth-scroll hijacking, reset CSS and JS stagger delays to `0ms`, and convert chapter transitions into instant or `≤ 150ms` opacity swaps.
+  - Under `@media (prefers-reduced-motion: reduce)`, remove nonessential movement, preserve the reader's current context, and expose a static or concise state alternative. Do not hijack scrolling. Keep essential content and controls available.

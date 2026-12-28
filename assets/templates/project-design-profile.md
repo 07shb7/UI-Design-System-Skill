@@ -16,8 +16,8 @@
 | **Canonical Layout** | `<Workspace Shell / List-Detail / Supporting Pane / Feed>` | Primary structural pattern |
 | **Max Content Width** | `<1280px / 1440px / Full-Bleed>` | Reading prose always capped at `65ch` |
 | **Hit Target Floor** | `<44×44px (HIG) / 48×48px (Mobile-First) / 32px desktop pointer-only>` | Touch/hybrid MUST be `≥ 44px` |
-| **3D & Motion Tier** | `<Tier 1 CSS 3D / Tier 2 Motion-GSAP-Lenis / Tier 3 Three.js-R3F-Spline-Rive / Tier 4 Blender + Video-as-Code>` | Pick lightest tier supported by workspace; gate with `prefers-reduced-motion` |
-| **Video-as-Code Engine** | `<None / HyperFrames / Remotion / Motion Canvas>` | Optional; pick ONE for launch films / scrubbable video |
+| **3D & Motion Tier** | `<None / Tier 1 native CSS or WAAPI / Tier 2 choreography / Tier 3 real-time 3D / Tier 4 rendered media>` | Select only when useful; use the lightest supported approach and respect reduced motion |
+| **Video-as-Code Engine** | `<None / HyperFrames / Remotion / Motion Canvas>` | Optional; select only for a deliverable that needs rendered video or frame-accurate output |
 | **Companion Skills / MCPs** | `<None / e.g., gsap-skills, motion-design-skill, mcp-for-blender>` | Inspect `SKILL.md` + license before installing; log in `sources.md` |
 | **Asset License Log** | `<N/A / motion/<slug>/sources.md>` | Required when using PBR scans, HDRIs, 3D models, fonts, or audio |
 
@@ -68,11 +68,12 @@
 
 ---
 
-## 5. Motion & Visual Craft Sign-Off *(Tier 2–4 & Mode 4)*
+## 5. Motion & Visual Craft Sign-Off *(when applicable)*
 
-- [ ] Duration, asymmetric enter (`--ease-decelerate`) / exit (`--ease-accelerate`) curves, and `30–60ms` sibling staggers match the authoritative interaction table in `references/tokens-and-presets.md` (with `0ms` delays/staggers in CSS & JS under `prefers-reduced-motion: reduce`)
-- [ ] Single-focus choreography enforced; zero linear UI transitions (scrub-only exception)
-- [ ] Stills-first approval completed before animating Tier 3/4 showcases or launch films *(mark `not applicable` for still-only triage)*
-- [ ] Choreographed timelines/videos run on a deterministic single clock (`seek(time)`)
-- [ ] Independent visual critic pass (Playbook 6) completed at full size (hero, all four corners, contact shadows, mobile readability), or explicitly marked `blocked` if visual inspection is unavailable
-- [ ] All third-party assets, HDRIs, sounds, and companion skills logged with licenses in `sources.md`
+- [ ] Motion is purposeful, limited to one focal interaction at a time, and not required for essential meaning
+- [ ] Project-specific motion tokens are documented only when motion is used; reduced-motion alternative is verified
+- [ ] Scroll-linked scenes preserve native scrolling and map the same position to the same state in both directions
+- [ ] Storyboard/stills approval is scoped to deliverables where production cost or visual risk warrants it
+- [ ] Deterministic `seek(time)` is used for rendered timelines or where reproducible scrubbing requires it, not by default
+- [ ] Visual critic and full-size inspection are completed only for deliverables that require rendered visual QA, or marked `blocked` when unavailable
+- [ ] Third-party assets and licenses are logged when assets are used

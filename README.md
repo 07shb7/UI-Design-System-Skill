@@ -1,6 +1,6 @@
 # UI Design System Skill (`ui-design-system`)
 
-A reusable, agent-portable, project-customizable AI agent skill for designing, building, animating, and auditing professional user interfaces. Synthesized from six industry design systems with **Apple Human Interface Guidelines (HIG)** as the primary authority for usability, depth, and accessibility, enforcing **one non-conflicting `8px/4px` spacing scale** and deterministic, environment-aware motion and 3D production workflows.
+A reusable, agent-portable, project-customizable AI agent skill for designing, building, animating, and auditing professional user interfaces. Synthesized from six industry design systems with **Apple Human Interface Guidelines (HIG)** as the primary authority for usability, depth, and accessibility, preserving **one non-conflicting `8px/4px` spacing scale** and composable, environment-aware motion, 3D, and scroll-story workflows.
 
 ---
 
@@ -8,7 +8,7 @@ A reusable, agent-portable, project-customizable AI agent skill for designing, b
 
 | System | Primary Contribution |
 | :--- | :--- |
-| [**Apple HIG**](https://developer.apple.com/design/human-interface-guidelines/) *(Primary Authority)* | Usability pillars (clarity, deference, depth, forgiveness), tactile spring motion, frosted glass materials, and non-negotiable accessibility floor (`44×44px` hit targets, `4.5:1`/`3:1` contrast, Dynamic Type scaling, Reduce Motion, Safe Areas) |
+| [**Apple HIG**](https://developer.apple.com/design/human-interface-guidelines/) *(Primary Authority)* | Usability pillars (clarity, deference, depth, forgiveness) and non-negotiable accessibility floor (`44×44px` hit targets, `4.5:1`/`3:1` contrast, Dynamic Type scaling, Reduce Motion, Safe Areas) |
 | [**Material Design 3**](https://m3.material.io/foundations/layout/layout-overview/overview) | Window Size Classes (`Compact → Extra-Large`), Canonical Layouts (`List-Detail`, `Supporting Pane`, `Feed`), `4/8/12` column scaling, `48dp` mobile-first target upgrade |
 | [**Microsoft Fluent 2**](https://fluent2.microsoft.design/layout) | `320px` minimum viewport floor (WCAG 400% zoom reflow), sentence-case UI copy, baseline vertical rhythm |
 | [**IBM Carbon**](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) | Strict `2/4/8` spacing discipline (zero odd nudges), Productive vs. Expressive dual modes, Wide/Narrow/Condensed grid gutters |
@@ -21,7 +21,7 @@ A reusable, agent-portable, project-customizable AI agent skill for designing, b
 
 ```text
 UI-Design-System-Skill/
-├── SKILL.md                                     # Lean agent entry point & 4-mode workflow router
+├── SKILL.md                                     # Lean agent entry point & 5-mode complementary workflow router
 ├── README.md                                    # Documentation & installation guide
 ├── CHANGELOG.md                                 # Version history
 ├── LICENSE                                      # MIT License
@@ -29,8 +29,9 @@ UI-Design-System-Skill/
 ├── references/
 │   ├── design-systems-comparison.md             # Complete 6-system matrix & conflict resolution guide
 │   ├── tokens-and-presets.md                    # Canonical spacing scale, density/type presets, motion mapping & a11y specs
-│   ├── creative-3d-motion-media.md              # Environment-aware Tier 1–4 decision tables, choreography, 3D realism & audio craft
-│   └── motion-production-workflows.md           # 6 deterministic agent playbooks, verification harness & companion skill protocol
+│   ├── creative-3d-motion-media.md              # Optional motion, 3D, and media guidance
+│   ├── cinematic-scroll-interfaces.md            # Reversible scenes and portable QA
+│   └── motion-production-workflows.md           # Deliverable-scoped production playbooks and QA
 └── assets/
     └── templates/
         ├── project-design-profile.md            # Fill-in customization profile (locks 1 scale, grid, mode & motion stack)
@@ -39,14 +40,15 @@ UI-Design-System-Skill/
 
 ---
 
-## Four Agent-Portable Modes
+## Five Complementary Agent-Portable Modes
 
-Designed for any AI model in any workspace using progressive disclosure (agents load only the reference files needed for the active mode):
+Modes are not exclusive choices or a required sequence. Infer all modes that fit, combine their references, and revisit as needed without asking the user to choose. Use progressive disclosure to load applicable references:
 
 1. **Mode 1 (Configure):** Lock one spacing scale, density/typography mode, grid, and optional motion/3D/video stack in `DESIGN_PROFILE.md` + `design-tokens.css`.
-2. **Mode 2 (Design & Build):** Implement responsive screens and components with semantic layout primitives, asymmetric choreography tokens, full interaction states, and Apple HIG accessibility.
+2. **Mode 2 (Design & Build):** Implement responsive screens and components with semantic layout primitives, purposeful optional motion, full interaction states, and Apple HIG accessibility.
 3. **Mode 3 (Audit):** Run a 5-gate audit covering Spacing Integrity, Grid & Reflow (`320px`), Typography Discipline, Apple HIG Accessibility, and Motion & Visual Craft.
-4. **Mode 4 (Motion, 3D & Launch-Film Production):** Probe available local tooling (with a clean text-only handoff branch when render tools are unavailable), execute one production playbook (**1–5**: *Interface Launch Film*, *Studio 3D Product Showcase*, *Exploded "How It Works"*, *Reference Rhythm Extraction*, or *3D Realism Rescue*), and attach **Playbook 6 (Independent Visual Critic)** as the QA stage with deliverable-scoped gates.
+4. **Mode 4 (Motion, 3D & Launch-Film Production):** Use relevant production playbooks, portable text-only handoff when tools are unavailable, and deliverable-scoped visual QA when needed.
+5. **Mode 5 (Composable Design Guides & Cinematic Scroll Interfaces):** Storyboard `understanding → change → handoff`; implement reversible native scroll with stable content, shared data state, static and reduced-motion baselines, and explicit runtime handoff checks.
 
 ---
 
@@ -56,9 +58,9 @@ Designed for any AI model in any workspace using progressive disclosure (agents 
    - Strictly locked to `0, 2*, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96` (`px`, authored in `rem`; `2px` restricted to optical hairlines).
    - Off-scale values (`6, 10, 14, 18, 20, 22, 28, 36px`) are banned.
    - Switching density (**Productive**, **Standard**, **Expressive**) remaps semantic aliases (`--gap-stack`, `--pad-card`, `--grid-gutter`) onto the **same** scale.
-2. **Choreography, 3D Craft & Code-Driven Video Stack:**
-   - **Choreography Discipline:** Single-focus motion, asymmetric enter (`--ease-decelerate`) vs. exit (`--ease-accelerate`) curves, `100ms` micro / `150–250ms` small (`180ms` default) / `250–320ms` moderate (`280ms` default) / `400–600ms` screen (`480–500ms` defaults) durations, `30–60ms` allowed sibling staggers (`30ms` / `50ms` default tokens, zeroed under `prefers-reduced-motion`), and deterministic single-clock `seek(time)` timelines.
-   - **Tier 1 (Default, zero deps):** Native CSS 3D (`perspective`, `preserve-3d`), CSS Scroll-Driven Animations, WAAPI, and frosted glass surfaces.
+2. **Purposeful Motion, 3D Craft & Code-Driven Video:**
+   - Motion, depth, and media are optional tools. Keep at most one focal interaction moving; use movement to explain state or content, not as a polish quota. Project-specific values live in the profile and token reference.
+   - **Tier 1 (zero deps):** Native CSS transitions, CSS Scroll-Driven Animations, and WAAPI; CSS 3D is optional when it serves the content. Native scroll remains in control.
    - **Tier 2 (Choreography & Physics):** `Motion`, `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, and `transitions.dev`.
    - **Tier 3 (Real-Time 3D, Shaders & Vectors):** `Three.js` / `R3F + drei`, `glTF-Transform`, `pmndrs/postprocessing` + `n8ao`, `camera-controls`, `paper-design/shaders`, `lygia`, `spark` (Gaussian Splats), `rapier`, `three-gpu-pathtracer`, `Spline`, `Rive`, and `Theatre.js`.
    - **Tier 4 (Cinema 3D & Video-as-Code):** `Blender` (Cycles/OIDN/AgX + optional Blender MCP) + `HyperFrames`, `Remotion`, or `Motion Canvas` paired with cue-synced accessible DOM hotspots and stills-first QA gates.
@@ -102,6 +104,7 @@ git clone https://github.com/07shb7/UI-Design-System-Skill.git .agents/skills/ui
 - *"Use `ui-design-system` in Mode 3 (Audit) on `src/styles/` to flag off-scale spacing values, motion easing issues, and contrast or touch-target violations."*
 - *"Use `ui-design-system` in Mode 4 (Interface Launch Film playbook) to storyboard and build a 15-second code-driven launch video from our real app screens with stills-first approval."*
 - *"Use `ui-design-system` in Mode 4 (3D Realism Rescue playbook) to diagnose why our Three.js product hero looks flat against this studio photo and fix the top 3 lighting/contact/material issues."*
+- *"Use `ui-design-system` to tell a scroll-linked data story with reversible scenes, accessible static content, and one shared data state for charts and numbers."*
 
 ---
 

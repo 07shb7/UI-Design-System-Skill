@@ -2,6 +2,16 @@
 
 All notable changes to the `ui-design-system` skill will be documented in this file.
 
+## [v1.2] - 2026-12-28
+
+### Added
+- **Composable Modes and Cinematic Scroll Guide (`SKILL.md`, `references/cinematic-scroll-interfaces.md`):** Added Mode 5 with explicit trigger boundaries, complementary routing, `understanding → change → handoff` scene storyboards, native reversible scroll, shared real data state, and portable static/reduced-motion/runtime verification.
+- **Scroll and Motion QA Contracts (`references/creative-3d-motion-media.md`, `references/motion-production-workflows.md`):** Added reversible native-scroll guidance and made visual production gates deliverable-scoped.
+
+### Changed
+- **Project-Fit Motion and Scoped Production Gates (`SKILL.md`, `references/tokens-and-presets.md`, `references/creative-3d-motion-media.md`, `references/motion-production-workflows.md`):** Treat motion timings and easing as project-profile values or adaptable token defaults; keep GPU compositing, springs, staggering, autoplay, and loops optional; allow combined playbooks and scope approval/visual QA to user review and deliverable risk. Preserved v1.1 token values and the unified spacing scale.
+- **Documentation (`README.md`):** Documented five complementary modes and scroll-story routing.
+
 ## [v1.1] - 2026-12-27
 
 ### Added

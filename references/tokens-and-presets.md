@@ -121,15 +121,15 @@ When building native SwiftUI/UIKit/AppKit apps, map directly to system Dynamic T
 
 ## 5. Motion, Depth & Interactive Craft Tokens
 
-All spatial motion runs inside `@media (prefers-reduced-motion: no-preference)` and collapses to `≤ 150ms` cross-fades or instant state changes when reduced motion is enabled.
+Motion is optional and should serve the interface. When used, respect `prefers-reduced-motion: reduce` with a static or concise state alternative; do not hide essential content behind animation. The tokens below are defaults to adapt to the project's needs, not mandatory animation quotas.
 
 ### Core Motion Tokens
 
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
-| `--duration-micro` | `100ms` | Button press compression (`scale(0.97)`), icon micro-pop |
-| `--duration-fast` | `180ms` | Small element transitions (`150–250ms` band): hover lift, border/color shifts, focus states |
-| `--duration-moderate` | `280ms` | Compound UI transitions (`250–320ms` band): segmented control pill glide, tab switches, dropdowns, card tilt settle, modal/sheet exits |
+| `--duration-micro` | `100ms` | Optional brief button or icon feedback |
+| `--duration-fast` | `180ms` | Small state transitions when movement improves feedback |
+| `--duration-moderate` | `280ms` | Compound transitions when needed; no requirement for pill motion, tilt, or spring settle |
 | `--duration-expressive` | `480ms` | Modals, drawers, 3D cover flips, staggered section reveals (`400–600ms` band) |
 | `--duration-screen` | `500ms` | Full-view page transitions, launch-film scene transitions (`400–600ms` band) |
 | `--stagger-tight` | `30ms` | Dense sibling stagger (chips, compact list rows, grid tiles; `30–60ms` band) |
@@ -137,22 +137,22 @@ All spatial motion runs inside `@media (prefers-reduced-motion: no-preference)` 
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | General on-screen property & state transitions (M3/HIG) |
 | `--ease-decelerate` | `cubic-bezier(0, 0, 0.2, 1)` | **Entrances:** elements entering view slow smoothly to rest |
 | `--ease-accelerate` | `cubic-bezier(0.3, 0, 1, 1)` | **Exits:** elements leaving view speed away cleanly (asymmetric from enter) |
-| `--ease-spring` | `cubic-bezier(0.22, 1.2, 0.36, 1)` | Tactile segmented pills, bookmarks, toggles, 3D card settles |
-| `--glass-blur` | `blur(16px) saturate(180%)` | Frosted-glass `backdrop-filter` for sticky headers, floating audio/action docks, overlays |
-| `--perspective-stage` | `1200px` | 3D card tilt and interactive hero cover stack |
+| `--ease-spring` | `cubic-bezier(0.22, 1.2, 0.36, 1)` | Optional spring-like feedback when it clarifies a state |
+| `--glass-blur` | `blur(16px) saturate(180%)` | Optional frosted-glass material; use only when appropriate and supported |
+| `--perspective-stage` | `1200px` | Optional CSS 3D depth effects when they serve the content |
 
-### Authoritative Motion Selection Table (For Implementation, Audit & Sign-Off)
+### Motion Selection Defaults (Adapt to Project Profile)
 
 | Interaction Type | Duration Token | Easing Token | Reduced-Motion Behavior |
 | :--- | :--- | :--- | :--- |
 | Button press / tap feedback | `--duration-micro` (`100ms`) | `--ease-standard` | Instant color/border shift (no scale) |
 | Small UI enter (tooltip, menu, chip) | `--duration-fast` (`180ms`, `150–250ms` band) | `--ease-decelerate` | `≤ 150ms` opacity fade only; `0ms` delay |
 | Small UI exit (dismiss toast/popover) | `--duration-fast` (`180ms`, `150–250ms` band) | `--ease-accelerate` | Instant or `≤ 120ms` opacity fade; `0ms` delay |
-| Sibling list / card cascade | `--duration-moderate` (`280ms`) + `--stagger-tight` (`30ms`) / `--stagger-base` (`50ms`) | `--ease-decelerate` | Zero stagger (`--stagger-*: 0ms`, `0ms` delay in CSS & JS); single simultaneous fade |
-| Segmented pill / active tab indicator | `--duration-moderate` (`280ms`, `250–320ms` band) | `--ease-spring` | Instant active-state swap |
+| Sibling list / card cascade | Project-fit duration; optional `--duration-moderate` (`280ms`) and stagger defaults (`30ms` / `50ms`) | Project-fit easing; `--ease-decelerate` is an optional default | Zero nonessential stagger (`0ms` delay in CSS & JS); single simultaneous fade |
+| Segmented pill / active tab indicator | Project-fit duration; `--duration-moderate` (`280ms`) is an optional default | Project-fit easing; `--ease-spring` is optional | Instant active-state swap |
 | Modal / sheet / full-screen enter | `--duration-expressive` (`480ms`) / `--duration-screen` (`500ms`, `400–600ms` band) | `--ease-decelerate` | `≤ 150ms` opacity fade only; `0ms` delay |
 | Modal / sheet / full-screen exit | `--duration-moderate` (`280ms`, `250–320ms` band) | `--ease-accelerate` | Instant or `≤ 120ms` opacity fade; `0ms` delay |
-| Scroll-scrubbed timeline / progress bar | Tied to scroll/clock `seek(time)` | `linear` (scrub-only exception) | Static keyframe poster / discrete step swap |
+| Scroll-linked scene / progress | Directly mapped to native scroll progress | `linear` when the value tracks progress | Static content or discrete state when motion is reduced |
 
 ---
 
