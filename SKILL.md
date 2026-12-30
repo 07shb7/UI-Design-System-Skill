@@ -208,6 +208,8 @@ Apply all modes relevant to the task. They are not mutually exclusive and have n
 
 ### Mode 5: Composable Design Guides & Cinematic Scroll Interfaces
 
+For research, technical writing and evidence-led demos, apply [Interaction demonstrates research](./references/cinematic-scroll-interfaces.md#interaction-demonstrates-research) even when the primary control is not scroll. Make the question testable: baseline, intervention, observable result, limitation, reset and source.
+
 - **Trigger:** Apply when the requested experience uses scroll position to reveal, explain, compare, or transform content as a narrative, guided walkthrough, or data story. This mode complements Modes 1–4; it does not replace them. A page with ordinary document scrolling does not trigger Mode 5.
 - **Inputs:** User goal and evidence/data if relevant, content order, existing profile and implementation, supported browsers/devices, and available tooling. Infer the simplest working scope; do not ask the user to choose a mode or effects.
 - **Steps:**
