@@ -16,11 +16,12 @@ Before writing scene code or proposing dependencies, inspect what the current wo
    - **Web / JS:** Node.js + package manager, Playwright or Puppeteer (headless frame capture).
    - **Video & Verification:** `ffmpeg` / `ffprobe`, Python (`numpy`, `scipy`, `opencv-python`) or Node image-diff tooling.
    - **3D & GPU:** `blender` (CLI/headless), available GPU / hardware acceleration.
-2. **Select the Lightest Viable Tier (or No-Tools Handoff Branch):**
+2. **Select the Task-Matched Tier (or No-Tools Handoff Branch):**
+   - Match the request's tier rather than flattening creative work: stay at **Tier 1** for plain utility/CRUD UI, and target **Tier 2–4** for showcases, landing pages, 3D animations, or launch media. If a Tier 3/4 tool (such as **Blender** or **HyperFrames**) is missing locally, state clearly that this skill covers it, report it missing, and ask before installing or step down cleanly by one tier (e.g., Tier 4 → Tier 3 Three.js/R3F, or Tier 3 → Tier 2 CSS 3D/GSAP). **Never** pretend the skill does not cover the tool.
    - **No shell/write access or no render/vision tools (Text-Only / Read-Only Branch):** Do not fabricate visual verification. Produce `story.md`, deterministic single-clock code/token blueprints, and a Playbook 6 verification handoff checklist, and explicitly mark every unexecuted runtime or visual check as **`blocked (environment capability unavailable)`**.
-   - Have Node + headless browser + FFmpeg → **Interface Launch Films** (`HyperFrames` / `Remotion` / `Motion Canvas` / `GSAP`).
-   - Have WebGL/bundler only → **Interactive Tier 2/3 Web Showcases** (`GSAP` / `Motion` / `Three.js` / `R3F`).
-   - Have Blender + Cycles + FFmpeg → **Tier 4 Photorealistic 3D & Scroll-Scrubbed Video**.
+   - Have Node + headless browser + FFmpeg → **Tier 4 Interface Launch Films** (`HyperFrames` / `Remotion` / `Motion Canvas`) or **Tier 2** (`GSAP` / `Motion`).
+   - Have WebGL/bundler only → **Tier 2/3 Interactive Web Showcases** (`GSAP` / `Motion` / `Three.js` / `R3F`).
+   - Have Blender + Cycles + FFmpeg → **Tier 4 Photorealistic 3D, Exploded Hardware & Scroll-Scrubbed Video**.
 3. **Install Gate (Never Install Silently):**
    - If a required tool is missing, present **one concise list** of what is missing (name, approximate size, official source, license) or propose a lighter fallback tier. Wait for explicit user approval before installing anything.
 

@@ -16,8 +16,8 @@
 | **Canonical Layout** | `<Workspace Shell / List-Detail / Supporting Pane / Feed>` | Primary structural pattern |
 | **Max Content Width** | `<1280px / 1440px / Full-Bleed>` | Reading prose always capped at `65ch` |
 | **Hit Target Floor** | `<44×44px (HIG) / 48×48px (Mobile-First) / 32px desktop pointer-only>` | Touch/hybrid MUST be `≥ 44px` |
-| **3D & Motion Tier** | `<None / Tier 1 native CSS or WAAPI / Tier 2 choreography / Tier 3 real-time 3D / Tier 4 rendered media>` | Select only when useful; use the lightest supported approach and respect reduced motion |
-| **Video-as-Code Engine** | `<None / HyperFrames / Remotion / Motion Canvas>` | Optional; select only for a deliverable that needs rendered video or frame-accurate output |
+| **3D & Motion Tier** | `<Tier 1 native CSS or WAAPI / Tier 2 choreography / Tier 3 real-time 3D / Tier 4 cinema 3D & video>` | Task-matched default: Tier 1 for plain utility/CRUD UI; Tier 2–4 for showcases, landing pages, 3D, or launch media; step down one tier if a local tool is missing |
+| **Video-as-Code Engine** | `<None / HyperFrames / Remotion / Motion Canvas>` | Select when targeting Tier 4 rendered video or frame-accurate output |
 | **Companion Skills / MCPs** | `<None / e.g., gsap-skills, motion-design-skill, mcp-for-blender>` | Inspect `SKILL.md` + license before installing; log in `sources.md` |
 | **Asset License Log** | `<N/A / motion/<slug>/sources.md>` | Required when using PBR scans, HDRIs, 3D models, fonts, or audio |
 

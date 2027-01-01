@@ -121,7 +121,7 @@ When building native SwiftUI/UIKit/AppKit apps, map directly to system Dynamic T
 
 ## 5. Motion, Depth & Interactive Craft Tokens
 
-Motion is optional and should serve the interface. When used, respect `prefers-reduced-motion: reduce` with a static or concise state alternative; do not hide essential content behind animation. The tokens below are defaults to adapt to the project's needs, not mandatory animation quotas.
+Match motion to the task tier: keep plain utility/CRUD UI calm and direct at **Tier 1**, and apply **Tier 2–4** motion when it serves the showcase, narrative, or interaction. When used, respect `prefers-reduced-motion: reduce` with a static or concise state alternative; do not hide essential content behind animation. The tokens below are defaults to adapt to the project's needs, not mandatory animation quotas.
 
 ### Core Motion Tokens
 
