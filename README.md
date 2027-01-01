@@ -29,8 +29,8 @@ UI-Design-System-Skill/
 ├── references/
 │   ├── design-systems-comparison.md             # Complete 6-system matrix & conflict resolution guide
 │   ├── tokens-and-presets.md                    # Canonical spacing scale, density/type presets, motion mapping & a11y specs
-│   ├── creative-3d-motion-media.md              # Optional motion, 3D, and media guidance
-│   ├── cinematic-scroll-interfaces.md            # Reversible scenes and portable QA
+│   ├── creative-3d-motion-media.md              # 4-tier motion, 3D, and media toolstack & craft guide
+│   ├── cinematic-scroll-interfaces.md            # Reversible scenes, research demos, and portable QA
 │   └── motion-production-workflows.md           # Deliverable-scoped production playbooks and QA
 └── assets/
     └── templates/
@@ -44,8 +44,8 @@ UI-Design-System-Skill/
 
 Modes are not exclusive choices or a required sequence. Infer all modes that fit, combine their references, and revisit as needed without asking the user to choose. Use progressive disclosure to load applicable references:
 
-1. **Mode 1 (Configure):** Lock one spacing scale, density/typography mode, grid, and optional motion/3D/video stack in `DESIGN_PROFILE.md` + `design-tokens.css`.
-2. **Mode 2 (Design & Build):** Implement responsive screens and components with semantic layout primitives, purposeful optional motion, full interaction states, and Apple HIG accessibility.
+1. **Mode 1 (Configure):** Lock one spacing scale, density/typography mode, grid, and task-matched motion/3D/video tier in `DESIGN_PROFILE.md` + `design-tokens.css`.
+2. **Mode 2 (Design & Build):** Implement responsive screens and components with semantic layout primitives, task-matched motion (`Tier 1–4`), full interaction states, and Apple HIG accessibility.
 3. **Mode 3 (Audit):** Run a 5-gate audit covering Spacing Integrity, Grid & Reflow (`320px`), Typography Discipline, Apple HIG Accessibility, and Motion & Visual Craft.
 4. **Mode 4 (Motion, 3D & Launch-Film Production):** Use relevant production playbooks, portable text-only handoff when tools are unavailable, and deliverable-scoped visual QA when needed.
 5. **Mode 5 (Composable Design Guides & Cinematic Scroll Interfaces):** Storyboard `understanding → change → handoff`; implement reversible native scroll with stable content, shared data state, static and reduced-motion baselines, and explicit runtime handoff checks.
@@ -58,12 +58,12 @@ Modes are not exclusive choices or a required sequence. Infer all modes that fit
    - Strictly locked to `0, 2*, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96` (`px`, authored in `rem`; `2px` restricted to optical hairlines).
    - Off-scale values (`6, 10, 14, 18, 20, 22, 28, 36px`) are banned.
    - Switching density (**Productive**, **Standard**, **Expressive**) remaps semantic aliases (`--gap-stack`, `--pad-card`, `--grid-gutter`) onto the **same** scale.
-2. **Purposeful Motion, 3D Craft & Code-Driven Video:**
-   - Motion, depth, and media are optional tools. Keep at most one focal interaction moving; use movement to explain state or content, not as a polish quota. Project-specific values live in the profile and token reference.
-   - **Tier 1 (zero deps):** Native CSS transitions, CSS Scroll-Driven Animations, and WAAPI; CSS 3D is optional when it serves the content. Native scroll remains in control.
-   - **Tier 2 (Choreography & Physics):** `Motion`, `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, and `transitions.dev`.
-   - **Tier 3 (Real-Time 3D, Shaders & Vectors):** `Three.js` / `R3F + drei`, `glTF-Transform`, `pmndrs/postprocessing` + `n8ao`, `camera-controls`, `paper-design/shaders`, `lygia`, `spark` (Gaussian Splats), `rapier`, `three-gpu-pathtracer`, `Spline`, `Rive`, and `Theatre.js`.
-   - **Tier 4 (Cinema 3D & Video-as-Code):** `Blender` (Cycles/OIDN/AgX + optional Blender MCP) + `HyperFrames`, `Remotion`, or `Motion Canvas` paired with cue-synced accessible DOM hotspots and stills-first QA gates.
+2. **Task-Matched 4-Tier Motion, 3D Craft & Code-Driven Video:**
+   - Match the tool tier directly to the task: keep plain CRUD/utility UI at **Tier 1** (zero bloat), and use **Tier 2–4** for showcases, landing pages, 3D animations, exploded hardware views, or launch videos (never flat wireframe output). If a Tier 3/4 tool (such as Blender or HyperFrames) is missing locally, say so and ask before installing or step down cleanly by one tier.
+   - **Tier 1 (Standard UI & Lightweight Depth):** Native CSS transitions, CSS 3D (`perspective`, `preserve-3d`), CSS Scroll-Driven Animations, and WAAPI. Native scroll remains in control.
+   - **Tier 2 (Choreographed Motion & Scroll Storytelling):** `Motion` (`motion` / Framer Motion), `GSAP + ScrollTrigger`, `Lenis`, `Anime.js`, `dotLottie`, and `transitions.dev`.
+   - **Tier 3 (Real-Time 3D, Shaders & Interactive Vectors):** `Three.js` / `R3F + @react-three/drei`, `glTF-Transform`, `pmndrs/postprocessing` + `n8ao`, `camera-controls`, `paper-design/shaders`, `lygia`, `spark` (Gaussian Splats), `rapier`, `three-gpu-pathtracer`, `Spline`, `Rive`, `Theatre.js`, and `Web Audio / Tone.js`.
+   - **Tier 4 (Photorealistic 3D, Exploded Hardware & Code-Driven Video):** `Blender` (Cycles + OIDN + AgX, Python scripting, `.glb` export, optional Blender MCP `ahujasid/mcp-for-blender`) + `HyperFrames` (`heygen-com/hyperframes`), `Remotion`, or `Motion Canvas` paired with cue-synced accessible DOM hotspots and stills-first QA gates.
 3. **Apple HIG Accessibility Gate:**
    - `≥ 4.5:1` normal text & small/essential standalone icon (`< 24px`) contrast, `≥ 3:1` large text, large icons (`≥ 24px`), & UI boundaries, `≥ 44×44px` touch targets with `≥ 8px` target gaps, `200%` text scaling + `320px` reflow, non-color status redundancy, full keyboard/focus management, `prefers-reduced-motion` fallbacks, user-initiated audio only, and safe-area insets.
 
